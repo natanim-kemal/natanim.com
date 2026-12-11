@@ -166,7 +166,7 @@ export const projects: Project[] = [
       'An ML pipeline that augments Coraza: learns from traffic, surfaces threats, and gives analysts a live dashboard for WAF detections.',
     tags: ['Go', 'Python', 'Docker', 'MongoDB', 'Caddy', 'Coraza', 'Linux'],
     image: '/projects/modintel.webp',
-    href: 'https://modintel.natanim.dev',
+    href: 'https://modintel.natanim.com',
     source: 'https://github.com/modintel',
   },
   {
@@ -175,7 +175,7 @@ export const projects: Project[] = [
       'A read-later vault that turns saved links, videos, and books into a habit, smart reminders, clean organization, and sync across devices.',
     tags: ['Flutter', 'TypeScript', 'Convex', 'Dart', 'Clerk', 'GCP'],
     image: '/projects/rem.webp',
-    href: 'https://rem.natanim.dev',
+    href: 'https://rem.natanim.com',
     source: 'https://github.com/natanim-kemal/rem',
   },
   {
@@ -194,7 +194,7 @@ export const projects: Project[] = [
       'Cross-platform PDF sync. Drop a file on one device and pick it up on another, mobile and desktop, without manual imports.',
     tags: ['Flutter', 'NestJS', 'TypeScript', 'PostgreSQL', 'AWS', 'Docker', 'Sentry'],
     image: '/projects/synce.webp',
-    href: 'https://synce.natanim.dev',
+    href: 'https://synce.natanim.com',
     source: 'https://github.com/natanim-kemal/synce',
   },
   {
@@ -203,7 +203,7 @@ export const projects: Project[] = [
       'A job hunt that runs like a system: scans the market, scores roles against your profile, tailors every resume, fills the forms, and rehearses the interview.',
     tags: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Supabase', 'Vercel'],
     image: '/projects/mento.webp',
-    href: 'https://mento.natanim.dev',
+    href: 'https://mento.natanim.com',
     source: 'https://github.com/natanim-kemal/mento',
   },
   {

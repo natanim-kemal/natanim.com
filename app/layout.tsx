@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://natanim.dev'),
+  metadataBase: new URL('https://natanim.com'),
   title: {
     default: 'Natanim Kemal | Backend, Security & Product Engineer',
     template: '%s | Natanim Kemal',
