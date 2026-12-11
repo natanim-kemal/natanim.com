@@ -17,7 +17,7 @@ export async function POST(request: Request) {
 <b>💬 Message:</b>
 ${message}
 
-<i>Sent from natanim.dev</i>
+<i>Sent from natanim.com</i>
     `.trim();
 
     const telegramUrl = `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`;
