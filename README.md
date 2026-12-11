@@ -2,7 +2,7 @@
 
 <img src="public/pf.jpg" alt="Natanim Kemal" width="120" height="120" style="border-radius:50%; object-fit:cover;" />
 
-# ✦ natanim.dev
+# ✦ natanim.com
 
 **Backend · Security · Product Engineer**
 
@@ -94,7 +94,7 @@ Form submissions are forwarded to Telegram.
 
 ## Remote / Links
 
-- Website: [natanim.dev](https://natanim.dev)
+- Website: [natanim.com](https://natanim.com)
 - GitHub: [@natanim-kemal](https://github.com/natanim-kemal)
 - Telegram: [@phnatanim](https://t.me/phnatanim)
 - Email: reachnatanim@gmail.com
