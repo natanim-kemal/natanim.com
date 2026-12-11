@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-const REPO = 'natanim-kemal/natanim.dev';
+const REPO = 'natanim-kemal/natanim.com';
 const GISCUS_ORIGIN = 'https://giscus.app';
 
 const themeName = () =>
