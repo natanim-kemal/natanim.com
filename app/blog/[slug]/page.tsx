@@ -60,7 +60,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
     datePublished: post.date,
     dateModified: post.date,
     description: post.description,
-    url: `https://natanim.dev/blog/${post.slug}`,
+    url: `https://natanim.com/blog/${post.slug}`,
     author: { '@type': 'Person', name: profile.name },
   };
 
