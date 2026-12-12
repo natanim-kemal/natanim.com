@@ -64,7 +64,7 @@ export const experience: Experience[] = [
     logo: '/company/relex.png',
     role: 'Backend System Engineer',
     location: 'Helsinki · Remote',
-    period: 'Feb 2024 — Jun 2025',
+    period: 'Feb 2024 — Mar 2025',
     details: [
       'Built and maintained backend services and APIs that production teams relied on every day.',
       'Owned deployment and systems administration across production environments.',
