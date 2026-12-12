@@ -65,7 +65,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   };
 
   return (
-    <section id="blog">
+    <main id="blog">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -111,6 +111,6 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
       <section aria-label="Discussion" className="mt-4">
         <GiscusTheme />
       </section>
-    </section>
+    </main>
   );
 }

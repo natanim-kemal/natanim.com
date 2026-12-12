@@ -24,7 +24,7 @@ export default function BlogPage() {
   const posts = getPosts();
 
   return (
-    <section id="blog" className="flex flex-col gap-8">
+    <main id="blog" className="flex flex-col gap-8">
       <Reveal>
         <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-semibold tracking-tight">
@@ -71,6 +71,6 @@ export default function BlogPage() {
           </Reveal>
         ))}
       </div>
-    </section>
+    </main>
   );
 }
