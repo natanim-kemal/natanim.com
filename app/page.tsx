@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { ArrowUpRight, Award, Clock3, Mail, MapPin, PenLine, Star, Trophy } from 'lucide-react';
+import { ArrowUpRight, Award, Mail, MapPin, PenLine, Star, Trophy } from 'lucide-react';
 import { SiUpwork } from 'react-icons/si';
 import { FaGithub, FaLinkedinIn, FaTelegram, FaXTwitter } from 'react-icons/fa6';
 import { FaTelegramPlane } from 'react-icons/fa';
@@ -101,10 +101,7 @@ export default function Home() {
               </span>
               <span className="text-muted-foreground">·</span>
               <span className="text-muted-foreground flex items-center gap-1">
-                <Clock3 className="hidden size-4 shrink-0 sm:block" />
-                <span className="whitespace-nowrap">
-                  <LocalTime />
-                </span>
+                <LocalTime />
               </span>
             </div>
           </div>
@@ -188,9 +185,13 @@ export default function Home() {
         <Reveal delay={0.06}>
           <Link
             href="/blog"
-            className="group bg-muted/30 hover:bg-muted/60 flex items-center justify-between gap-4 rounded-xl border p-4 transition-colors"
+            className="card-aurora group relative flex items-center justify-between gap-4 overflow-hidden rounded-xl border p-4 transition-colors hover:border-foreground/20"
           >
-            <div>
+            <PenLine
+              aria-hidden
+              className="pointer-events-none absolute -right-4 -bottom-6 size-28 rotate-12 text-foreground/[0.04] transition-colors duration-300 group-hover:text-blue-600/10 dark:group-hover:text-blue-400/10"
+            />
+            <div className="relative">
               <div className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
                 Blog
               </div>

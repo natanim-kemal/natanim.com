@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 
 const format = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Africa/Addis_Ababa',
@@ -19,9 +20,20 @@ export default function LocalTime() {
     return () => clearInterval(id);
   }, []);
 
+  const hour = time ? Number(time.slice(0, 2)) : null;
+  const isDay = hour !== null && hour >= 6 && hour < 18;
+
   return (
-    <span className="tabular-nums">
-      {time ?? '--:--'} <span className="text-[11px] tracking-wide">EAT</span>
-    </span>
+    <>
+      {hour !== null &&
+        (isDay ? (
+          <Sun aria-hidden className="hidden size-4 shrink-0 sm:block" />
+        ) : (
+          <Moon aria-hidden className="hidden size-4 shrink-0 sm:block" />
+        ))}
+      <span className="whitespace-nowrap tabular-nums">
+        {time ?? '--:--'} <span className="text-[11px] tracking-wide">EAT</span>
+      </span>
+    </>
   );
 }

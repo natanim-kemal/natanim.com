@@ -26,7 +26,7 @@ export default function BlogPage() {
   return (
     <section id="blog" className="flex flex-col gap-8">
       <Reveal>
-        <div className="mb-8 flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
           <h1 className="text-2xl font-semibold tracking-tight">
             Blog{' '}
             <span className="ml-1 rounded-md border border-border bg-card px-2 py-1 align-middle text-sm font-medium text-muted-foreground">
@@ -39,17 +39,23 @@ export default function BlogPage() {
         </div>
       </Reveal>
 
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col divide-y divide-border/60">
         {posts.map((post, index) => (
           <Reveal key={post.slug} delay={0.04 + index * 0.05}>
             <Link
               href={`/blog/${post.slug}`}
-              className="group flex items-start gap-x-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="group relative flex items-start gap-x-3 overflow-hidden rounded-lg py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              <span className="mt-1.25 shrink-0 font-mono text-xs font-medium tabular-nums">
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -top-1 right-2 font-mono text-6xl font-bold leading-none tracking-tighter text-foreground/[0.03] transition-colors duration-300 group-hover:text-blue-600/10 dark:group-hover:text-blue-400/10"
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="mt-1.25 shrink-0 font-mono text-xs font-medium tabular-nums transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
                 {String(index + 1).padStart(2, '0')}.
               </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-y-2">
+              <span className="relative flex min-w-0 flex-1 flex-col gap-y-2">
                 <span className="text-lg font-medium leading-snug tracking-tight">
                   <span className="transition-colors group-hover:text-foreground">
                     {post.title}
