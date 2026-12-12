@@ -26,6 +26,12 @@ export default function DotBackground({ className, flip = false }: { className?:
     let width = 0;
     let height = 0;
     let dark = false;
+    let visible = true;
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    io.observe(canvas);
 
     const paintCell = (i: number) => {
       const cx = i % cols;
@@ -72,6 +78,7 @@ export default function DotBackground({ className, flip = false }: { className?:
     };
 
     const flicker = () => {
+      if (!visible || document.hidden) return;
       if (!alphas.length) return;
       if (document.documentElement.classList.contains('dark') !== dark) {
         drawAll();
@@ -99,6 +106,7 @@ export default function DotBackground({ className, flip = false }: { className?:
     return () => {
       window.removeEventListener('resize', drawAll);
       observer.disconnect();
+      io.disconnect();
       if (interval) clearInterval(interval);
     };
   }, [flip]);
