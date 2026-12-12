@@ -16,11 +16,14 @@ export default function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || el.dataset.visible) return;
+    if (!el) return;
+    // Above-the-fold content stays visible so it can't delay LCP.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.dataset.reveal = 'hidden';
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.dataset.visible = 'true';
+          el.dataset.reveal = 'visible';
           observer.disconnect();
         }
       },
@@ -31,7 +34,7 @@ export default function Reveal({
   }, []);
 
   return (
-    <div ref={ref} data-reveal className={className} style={{ transitionDelay: `${delay}s` }}>
+    <div ref={ref} className={className} style={{ transitionDelay: `${delay}s` }}>
       {children}
     </div>
   );
