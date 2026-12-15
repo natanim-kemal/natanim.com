@@ -256,14 +256,14 @@ export default function Home() {
                       className="min-w-0 truncate text-[15px] font-medium tracking-[-0.01em]"
                       title={job.org}
                     >
-                      {job.org}
+                      {job.short ?? job.org}
                     </a>
                   ) : (
                     <span
                       className="min-w-0 truncate text-[15px] font-medium tracking-[-0.01em]"
                       title={job.org}
                     >
-                      {job.org}
+                      {job.short ?? job.org}
                     </span>
                   )}
                   <span className="text-muted-foreground shrink-0 text-[13px]">{job.role}</span>
