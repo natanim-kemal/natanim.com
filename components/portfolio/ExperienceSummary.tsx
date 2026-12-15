@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronRight } from 'lucide-react';
 
 export default function ExperienceSummary({
   summary,
@@ -13,7 +12,7 @@ export default function ExperienceSummary({
   const [open, setOpen] = useState(false);
 
   if (!details?.length) {
-    return <p className="text-foreground/75 mt-1 text-[15px] leading-[1.65]">{summary}</p>;
+    return <p className="text-foreground/75 mt-1 text-[13px] leading-[1.65]">{summary}</p>;
   }
 
   return (
@@ -22,14 +21,9 @@ export default function ExperienceSummary({
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="group focus-visible:ring-ring flex w-full cursor-pointer items-start gap-1.5 text-left focus-visible:ring-2 focus-visible:outline-none"
+        className="group focus-visible:ring-ring flex w-full cursor-pointer items-start text-left focus-visible:ring-2 focus-visible:outline-none"
       >
-        <ChevronRight
-          className={`text-muted-foreground mt-1.5 size-3.5 shrink-0 transition-transform duration-300 ${
-            open ? 'rotate-90' : ''
-          }`}
-        />
-        <span className="text-foreground/75 group-hover:text-foreground text-[15px] leading-[1.65] transition-colors">
+        <span className="text-foreground/75 group-hover:text-foreground text-[13px] leading-[1.65] transition-colors">
           {summary}
         </span>
       </button>
@@ -40,14 +34,14 @@ export default function ExperienceSummary({
       >
         <div className="overflow-hidden">
           <ul
-            className={`mt-1 flex flex-col gap-1 pl-5 transition-all duration-300 ease-out ${
+            className={`mt-1 flex flex-col gap-1 transition-all duration-300 ease-out ${
               open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'
             }`}
           >
             {details.map((item) => (
               <li
                 key={item}
-                className="text-foreground/75 before:text-muted-foreground relative text-[15px] leading-[1.65] before:absolute before:-left-3.5 before:content-['-']"
+                className="text-foreground/75 before:text-muted-foreground relative text-[13px] leading-[1.65] before:absolute before:-left-3 before:content-['-']"
               >
                 {item}
               </li>
