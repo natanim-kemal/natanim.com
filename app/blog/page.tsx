@@ -48,7 +48,9 @@ export default function BlogPage() {
               href={`/blog/${post.slug}`}
               className="group hover:bg-muted/60 focus-visible:ring-ring -mx-2 flex items-start gap-3 rounded-lg px-2 py-3 transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
-              <span className="text-muted-foreground mt-0.5 font-mono text-[12px] tabular-nums">
+              <span
+                className={`mt-0.5 font-mono text-[12px] tabular-nums ${['text-[#0a63ff]', 'text-[#c92a2a]', 'text-[#9a6700]'][index % 3]}`}
+              >
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span className="min-w-0 flex-1">
@@ -56,7 +58,7 @@ export default function BlogPage() {
                   {post.title}
                   <ChevronRight
                     aria-hidden
-                    className="size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                    className="text-brand size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                   />
                 </span>
                 <span className="text-muted-foreground mt-0.5 block text-[12px]">{post.date}</span>
