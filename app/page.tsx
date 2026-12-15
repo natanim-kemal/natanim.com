@@ -224,7 +224,7 @@ export default function Home() {
                 aria-hidden
                 viewBox="0 0 100 40"
                 preserveAspectRatio="none"
-                className="doodle text-brand pointer-events-none absolute -top-1 -left-1.5 h-[calc(100%+8px)] w-[calc(100%+12px)] overflow-visible"
+                className="doodle text-brand pointer-events-none absolute -top-1 -left-2.5 h-[calc(100%+8px)] w-[calc(100%+20px)] overflow-visible"
               >
                 <path
                   pathLength="1"
