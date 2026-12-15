@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowUp, ArrowUpRight, Award, Mail, MapPin, Star, Trophy } from 'lucide-react';
 import { SiUpwork } from 'react-icons/si';
@@ -462,45 +462,57 @@ export default function Home() {
       <section id="skills" className="flex flex-col gap-4">
         <SectionLabel tone="blue">Stack</SectionLabel>
         <Reveal>
-          <div className="divide-border flex flex-col divide-y">
-            {skillGroups.map((group) => (
-              <div
-                key={group.label}
-                className="grid grid-cols-1 gap-2 py-2 sm:grid-cols-[64px_minmax(0,1fr)] sm:gap-3"
-              >
-                <span className="text-muted-foreground text-[13px] sm:pt-px">{group.label}</span>
-                <div className="grid grid-cols-3 gap-x-2 gap-y-0.5 sm:gap-x-3">
-                  {group.items.map((item) => {
-                    const Icon = skillIcons[item];
-                    const image = skillImages[item];
-                    return (
-                      <span key={item} className="flex min-w-0 items-center gap-1.5 text-[13px]">
-                        <span className="bg-card flex size-4 shrink-0 items-center justify-center rounded-full border">
+          <div className="grid grid-cols-[52px_repeat(3,auto)] justify-between gap-1 sm:grid-cols-[52px_repeat(3,minmax(0,1fr))]">
+            {(() => {
+              let cursor = 1;
+              return skillGroups.map((group) => {
+                const start = cursor;
+                cursor += Math.ceil(group.items.length / 3);
+                return (
+                  <Fragment key={group.label}>
+                    <span
+                      className="text-muted-foreground col-start-1 pt-1 text-[11px]"
+                      style={{ gridRowStart: start }}
+                    >
+                      {group.label}
+                    </span>
+                    {group.items.map((item, index) => {
+                      const Icon = skillIcons[item];
+                      const image = skillImages[item];
+                      return (
+                        <span
+                          key={item}
+                          className="border-border bg-card flex min-w-0 items-center gap-0.5 rounded-[4px] border px-1 py-0.5 text-[11px] sm:text-[12px]"
+                          style={{
+                            gridColumnStart: 2 + (index % 3),
+                            gridRowStart: start + Math.floor(index / 3),
+                          }}
+                        >
                           {image ? (
                             <Image
                               src={image}
                               alt=""
                               width={10}
                               height={10}
-                              className="size-2.5 object-contain"
+                              className="size-2.5 shrink-0 object-contain"
                             />
                           ) : Icon ? (
                             <Icon
                               aria-hidden
-                              className="size-2.5"
+                              className="size-2.5 shrink-0"
                               style={{ color: skillColors[item] || 'currentColor' }}
                             />
                           ) : (
-                            <span className="bg-muted-foreground/50 size-1 rounded-full" />
+                            <span className="bg-muted-foreground/50 size-1 shrink-0 rounded-full" />
                           )}
+                          <span className="truncate">{item}</span>
                         </span>
-                        <span className="truncate">{item}</span>
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
+                      );
+                    })}
+                  </Fragment>
+                );
+              });
+            })()}
           </div>
         </Reveal>
       </section>
