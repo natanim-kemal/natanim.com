@@ -45,7 +45,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
 
       <div
         ref={strip}
-        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1"
+        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[max(0px,calc((100%_+_40px_-_min(85vw,520px))_/_2))] pb-1"
       >
         {projects.map((project) => (
           <ProjectCard key={project.name} project={project} />
