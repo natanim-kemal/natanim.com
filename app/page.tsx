@@ -70,28 +70,11 @@ function UpworkLink({ className, iconOnly = false }: { className: string; iconOn
   );
 }
 
-const tones = {
-  blue: 'bg-[#0a63ff]',
-  red: 'bg-[#e5484d]',
-  amber: 'bg-[#e0a400]',
-} as const;
-
-function SectionLabel({
-  children,
-  aside,
-  tone = 'blue',
-}: {
-  children: ReactNode;
-  aside?: ReactNode;
-  tone?: keyof typeof tones;
-}) {
+function SectionLabel({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
     <Reveal>
       <div className="flex items-center justify-between">
-        <h2 className="text-muted-foreground flex items-center gap-2 text-[13px]">
-          <span aria-hidden className={`size-1.5 rounded-full ${tones[tone]}`} />
-          {children}
-        </h2>
+        <h2 className="text-muted-foreground text-[13px]">{children}</h2>
         {aside}
       </div>
     </Reveal>
@@ -270,7 +253,7 @@ export default function Home() {
       </section>
 
       <section id="about" className="flex flex-col gap-4">
-        <SectionLabel tone="blue">About</SectionLabel>
+        <SectionLabel>About</SectionLabel>
         <div className="text-muted-foreground space-y-4 text-[15px] leading-[1.65] text-pretty">
           <p>
             I&apos;m a software engineer based in Addis Ababa, Ethiopia. BSc in software engineering
@@ -280,7 +263,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
-              style={{ textDecorationColor: '#0a63ff' }}
+              style={{ color: '#0a63ff', textDecorationColor: '#0a63ff' }}
             >
               Addis Ababa University
             </a>
@@ -291,7 +274,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
-              style={{ textDecorationColor: '#e5484d' }}
+              style={{ color: '#e5484d', textDecorationColor: '#e5484d' }}
             >
               RELEX Solutions
             </a>
@@ -301,7 +284,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
-              style={{ textDecorationColor: '#e0a400' }}
+              style={{ color: '#e0a400', textDecorationColor: '#e0a400' }}
             >
               INSA
             </a>
@@ -319,7 +302,7 @@ export default function Home() {
       </section>
 
       <section id="work" className="flex flex-col gap-4">
-        <SectionLabel tone="red">Experience</SectionLabel>
+        <SectionLabel>Experience</SectionLabel>
         <div className="flex flex-col">
           {experience.map((job, index) => (
             <Reveal key={job.org} delay={index * 0.04}>
@@ -365,7 +348,7 @@ export default function Home() {
       </section>
 
       <section id="education" className="flex flex-col gap-4">
-        <SectionLabel tone="amber">Education</SectionLabel>
+        <SectionLabel>Education</SectionLabel>
         <Reveal delay={0.03}>
           <div className="flex gap-3">
             <OrgLogo logo={education.logo} mark="AAU" org={education.org} />
@@ -442,7 +425,7 @@ export default function Home() {
       </section>
 
       <section id="skills" className="flex flex-col gap-4">
-        <SectionLabel tone="blue">Stack</SectionLabel>
+        <SectionLabel>Stack</SectionLabel>
         <Reveal>
           <div className="flex flex-col">
             {skillGroups.map((group) => (
@@ -494,7 +477,7 @@ export default function Home() {
       </section>
 
       <section id="open-source" className="flex flex-col gap-4">
-        <SectionLabel tone="amber">Open source</SectionLabel>
+        <SectionLabel>Open source</SectionLabel>
         <Reveal delay={0.03}>
           <div className="flex flex-col">
             {openSource.map((repo) => (
