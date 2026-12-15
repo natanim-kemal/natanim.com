@@ -111,7 +111,7 @@ export const education = {
 export const skillGroups = [
   {
     label: 'Languages',
-    items: ['Go', 'Python', 'TypeScript', 'JavaScript', 'Dart', 'SQL', 'PowerShell'],
+    items: ['TypeScript', 'Python', 'Go', 'JavaScript', 'Dart', 'PowerShell'],
   },
   {
     label: 'Backend',
