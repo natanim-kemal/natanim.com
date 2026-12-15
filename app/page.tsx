@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { ArrowUpRight, Award, Mail, MapPin, PenLine, Star, Trophy } from 'lucide-react';
+import { ArrowUpRight, Award, Mail, MapPin, Star, Trophy } from 'lucide-react';
 import { SiUpwork } from 'react-icons/si';
 import { FaGithub, FaLinkedinIn, FaTelegram, FaXTwitter } from 'react-icons/fa6';
 import Link from 'next/link';
@@ -107,7 +107,15 @@ export default function Home() {
               className="object-cover"
             />
           </span>
-          <ThemeToggle />
+          <div className="flex items-center gap-3">
+            <Link
+              href="/blog"
+              className="decoration-border hover:decoration-foreground text-muted-foreground hover:text-foreground text-[13px] underline underline-offset-4 transition-colors"
+            >
+              Blog
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
 
         <div className="intro-reveal mt-6" style={{ animationDelay: '80ms' }}>
@@ -216,28 +224,6 @@ export default function Home() {
             have to think about.
           </p>
         </div>
-        <Reveal delay={0.06}>
-          <Link
-            href="/blog"
-            className="group hover:bg-muted/60 flex items-center justify-between gap-4 rounded-xl border px-4 py-3 transition-colors"
-          >
-            <div className="min-w-0">
-              <div className="text-muted-foreground text-[12px] tracking-wide uppercase">Blog</div>
-              <div className="mt-1 flex items-center gap-2 text-[15px] font-medium">
-                <PenLine aria-hidden className="size-4 shrink-0" />
-                Sometimes I write
-              </div>
-              <p className="text-muted-foreground mt-1 line-clamp-2 text-[13px] leading-relaxed">
-                Posts on whatever I&apos;m into at the moment: engineering, security, tools, or
-                ideas I want to get out of my head.
-              </p>
-            </div>
-            <ArrowUpRight
-              aria-hidden
-              className="text-muted-foreground group-hover:text-foreground size-4 shrink-0 transition-colors"
-            />
-          </Link>
-        </Reveal>
       </section>
 
       <section id="work" className="flex flex-col gap-4">
