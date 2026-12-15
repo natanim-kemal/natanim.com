@@ -34,16 +34,16 @@ export default function ExperienceSummary({
       >
         <div className="overflow-hidden">
           <ul
-            className={`mt-1 flex flex-col gap-1 transition-all duration-300 ease-out ${
+            className={`mt-2 flex flex-col gap-1.5 transition-all duration-300 ease-out ${
               open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'
             }`}
           >
             {details.map((item) => (
-              <li
-                key={item}
-                className="text-foreground/75 before:text-muted-foreground relative text-[13px] leading-[1.65] before:absolute before:-left-3 before:content-['-']"
-              >
-                {item}
+              <li key={item} className="text-foreground/75 flex gap-2 text-[13px] leading-[1.65]">
+                <span aria-hidden className="text-muted-foreground">
+                  -
+                </span>
+                <span>{item}</span>
               </li>
             ))}
           </ul>
