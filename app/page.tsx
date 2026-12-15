@@ -462,7 +462,7 @@ export default function Home() {
               </a>
               <UpworkLink className={secondaryButton} />
             </div>
-            <div className="text-muted-foreground mt-1 flex items-center gap-3">
+            <div className="text-muted-foreground mt-1 flex items-center justify-end gap-3">
               <a
                 href={profile.github}
                 target="_blank"
