@@ -145,13 +145,6 @@ export default function Home() {
           className="intro-reveal text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]"
           style={{ animationDelay: '200ms' }}
         >
-          <span className="text-foreground inline-flex items-center gap-2">
-            <span className="relative flex size-2">
-              <span className="avail-ring bg-signal absolute inset-0 rounded-full" />
-              <span className="bg-signal relative size-2 rounded-full" />
-            </span>
-            Available for work
-          </span>
           <span className="inline-flex items-center gap-1.5">
             <MapPin aria-hidden className="size-3.5" />
             {profile.location}
@@ -254,26 +247,26 @@ export default function Home() {
             <Reveal key={job.org} delay={index * 0.04}>
               <div className="grid grid-cols-[30px_minmax(0,1fr)_auto] gap-x-3 py-3">
                 <OrgLogo logo={job.logo} mark={job.mark} org={job.org} />
-                <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                <div className="flex min-w-0 items-baseline gap-x-2 whitespace-nowrap">
                   {job.url ? (
                     <a
                       href={job.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="truncate text-[15px] font-medium tracking-[-0.01em]"
+                      className="min-w-0 truncate text-[15px] font-medium tracking-[-0.01em]"
                       title={job.org}
                     >
                       {job.org}
                     </a>
                   ) : (
                     <span
-                      className="truncate text-[15px] font-medium tracking-[-0.01em]"
+                      className="min-w-0 truncate text-[15px] font-medium tracking-[-0.01em]"
                       title={job.org}
                     >
                       {job.org}
                     </span>
                   )}
-                  <span className="text-muted-foreground text-[13px]">{job.role}</span>
+                  <span className="text-muted-foreground shrink-0 text-[13px]">{job.role}</span>
                 </div>
                 <time
                   className="text-muted-foreground shrink-0 text-[13px] whitespace-nowrap tabular-nums"
