@@ -1,34 +1,56 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import ProjectCard from '@/components/portfolio/ProjectCard';
-import Reveal from '@/components/portfolio/Reveal';
 import type { Project } from '@/lib/portfolio';
 
-const INITIAL = 6;
-const button =
-  'inline-flex h-9 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+const navButton =
+  'flex size-7 items-center justify-center rounded-full border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 export default function ProjectGrid({ projects }: { projects: Project[] }) {
-  const [expanded, setExpanded] = useState(false);
-  const visible = expanded ? projects : projects.slice(0, INITIAL);
+  const strip = useRef<HTMLDivElement>(null);
+
+  const scrollBy = (direction: 1 | -1) => {
+    const el = strip.current;
+    if (!el) return;
+    const card = el.firstElementChild as HTMLElement | null;
+    const step = (card?.offsetWidth ?? 400) + 12;
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
 
   return (
-    <>
-      <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2">
-        {visible.map((project, index) => (
-          <Reveal key={project.name} delay={(index % 2) * 0.05} className="h-full">
-            <ProjectCard project={project} />
-          </Reveal>
-        ))}
-      </div>
-      {projects.length > INITIAL && (
-        <div className="flex justify-center">
-          <button type="button" onClick={() => setExpanded((v) => !v)} className={button}>
-            {expanded ? 'Show less' : `Show more (${projects.length - INITIAL})`}
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-muted-foreground text-[13px]">Selected work</h2>
+        <div className="flex gap-1.5">
+          <button
+            type="button"
+            aria-label="Previous work"
+            onClick={() => scrollBy(-1)}
+            className={navButton}
+          >
+            <ArrowLeft className="size-3.5" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next work"
+            onClick={() => scrollBy(1)}
+            className={navButton}
+          >
+            <ArrowRight className="size-3.5" />
           </button>
         </div>
-      )}
-    </>
+      </div>
+
+      <div
+        ref={strip}
+        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1"
+      >
+        {projects.map((project) => (
+          <ProjectCard key={project.name} project={project} />
+        ))}
+      </div>
+    </div>
   );
 }
