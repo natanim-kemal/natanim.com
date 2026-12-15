@@ -450,9 +450,12 @@ export default function Home() {
         <Reveal>
           <div className="divide-border flex flex-col divide-y">
             {skillGroups.map((group) => (
-              <div key={group.label} className="grid grid-cols-[64px_minmax(0,1fr)] gap-3 py-2">
-                <span className="text-muted-foreground pt-px text-[13px]">{group.label}</span>
-                <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 sm:grid-cols-3">
+              <div
+                key={group.label}
+                className="grid grid-cols-1 gap-2 py-2 sm:grid-cols-[64px_minmax(0,1fr)] sm:gap-3"
+              >
+                <span className="text-muted-foreground text-[13px] sm:pt-px">{group.label}</span>
+                <div className="grid grid-cols-3 gap-x-2 gap-y-0.5 sm:gap-x-3">
                   {group.items.map((item) => {
                     const Icon = skillIcons[item];
                     const image = skillImages[item];
