@@ -31,7 +31,7 @@ function tick() {
     note(990, now, now + 0.07, now + 0.1);
     note(660, now + 0.07, now + 0.16, now + 0.19);
   } catch {
-    // no audio available, stay silent
+    return;
   }
 }
 
@@ -40,23 +40,26 @@ export default function SoundToggle() {
 
   useEffect(() => {
     setOn(localStorage.getItem('sound') !== 'off');
-    const onDown = (e: PointerEvent) => {
-      if (localStorage.getItem('sound') === 'off') return;
+    const onClick = (e: MouseEvent) => {
+      if (localStorage.getItem('sound') === 'off' || e.defaultPrevented) return;
       const el =
         e.target instanceof Element
-          ? e.target.closest('a, button, [role="button"], input, textarea, select')
+          ? e.target.closest(
+              'a[href], button, [role="button"], summary, select, input[type="checkbox"], input[type="radio"], input[type="submit"]'
+            )
           : null;
-      if (el) tick();
+      if (!el || (el as HTMLButtonElement).disabled) return;
+      if (el.getAttribute('aria-disabled') === 'true') return;
+      tick();
     };
-    document.addEventListener('pointerdown', onDown);
-    return () => document.removeEventListener('pointerdown', onDown);
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
   }, []);
 
   const toggle = () => {
     const next = !on;
     localStorage.setItem('sound', next ? 'on' : 'off');
     setOn(next);
-    if (next) tick();
   };
 
   return (
