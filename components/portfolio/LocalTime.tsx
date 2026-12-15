@@ -7,6 +7,7 @@ const format = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Africa/Addis_Ababa',
   hour: '2-digit',
   minute: '2-digit',
+  second: '2-digit',
   hourCycle: 'h23',
 });
 
@@ -16,7 +17,7 @@ export default function LocalTime() {
   useEffect(() => {
     const tick = () => setTime(format.format(new Date()));
     tick();
-    const id = setInterval(tick, 30_000);
+    const id = setInterval(tick, 1_000);
     return () => clearInterval(id);
   }, []);
 
@@ -32,7 +33,7 @@ export default function LocalTime() {
           <Moon aria-hidden className="hidden size-3.5 shrink-0 sm:block" />
         ))}
       <span className="whitespace-nowrap tabular-nums">
-        {time ?? '--:--'} <span className="text-[10px] tracking-wide">EAT</span>
+        {time ?? '--:--:--'} <span className="text-[10px] tracking-wide">EAT</span>
       </span>
     </>
   );
