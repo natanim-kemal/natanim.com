@@ -20,8 +20,6 @@ const secondaryButton =
   'inline-flex h-8 items-center gap-2 rounded-full border px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 const inlineLink =
   'font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground';
-const row = 'group -mx-2 gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-muted/60';
-
 function SocialLink({
   href,
   label,
@@ -254,34 +252,33 @@ export default function Home() {
         <div className="flex flex-col">
           {experience.map((job, index) => (
             <Reveal key={job.org} delay={index * 0.04}>
-              <div className={`${row} grid grid-cols-[30px_minmax(0,1fr)_auto] gap-x-3`}>
+              <div className="grid grid-cols-[30px_minmax(0,1fr)_auto] py-3">
                 <OrgLogo logo={job.logo} mark={job.mark} org={job.org} />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-[15px] leading-none font-medium">
-                    {job.url ? (
-                      <a
-                        href={job.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-w-0 items-center gap-1.5"
-                      >
-                        <span className="truncate" title={job.org}>
-                          {job.org}
-                        </span>
-                      </a>
-                    ) : (
-                      <span className="truncate" title={job.org}>
-                        {job.org}
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-muted-foreground mt-1 text-[13px]">
+                <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                  {job.url ? (
+                    <a
+                      href={job.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="truncate text-[15px] font-medium tracking-[-0.01em]"
+                      title={job.org}
+                    >
+                      {job.org}
+                    </a>
+                  ) : (
+                    <span
+                      className="truncate text-[15px] font-medium tracking-[-0.01em]"
+                      title={job.org}
+                    >
+                      {job.org}
+                    </span>
+                  )}
+                  <span className="text-muted-foreground text-[15px]">
                     {job.role} · {job.location}
-                  </div>
-                  <ExperienceSummary summary={job.summary} details={job.details} />
+                  </span>
                 </div>
                 <time
-                  className="text-muted-foreground col-start-3 row-start-1 shrink-0 pt-0.5 text-[13px] tabular-nums"
+                  className="text-muted-foreground shrink-0 text-[15px] whitespace-nowrap tabular-nums"
                   title={job.period}
                 >
                   <span className="hidden min-[420px]:inline">{job.period}</span>
@@ -289,6 +286,9 @@ export default function Home() {
                     {job.period.replace(/\b\d{4}\b/g, (year) => `'${year.slice(2)}`)}
                   </span>
                 </time>
+                <div className="col-span-2 col-start-2">
+                  <ExperienceSummary summary={job.summary} details={job.details} />
+                </div>
               </div>
             </Reveal>
           ))}
