@@ -8,8 +8,8 @@ export default function ProjectCard({ project }: { project: Project }) {
   const href = project.href ?? project.source;
 
   return (
-    <article className="group w-[85vw] max-w-[520px] shrink-0 snap-start">
-      <div className="bg-muted relative aspect-[4/3] w-full overflow-hidden rounded-xl border">
+    <article className="group bg-secondary/60 w-[85vw] max-w-[520px] shrink-0 snap-start rounded-xl p-2.5">
+      <div className="bg-muted relative aspect-[4/3] w-full overflow-hidden rounded-lg border">
         <Image
           src={project.image}
           alt={`${project.name} preview`}
@@ -28,7 +28,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <div className="mt-3 flex items-start justify-between gap-3">
+      <div className="mt-3 flex items-start justify-between gap-3 px-0.5">
         <div className="min-w-0">
           <h3 className="text-[15px] leading-tight font-medium">{project.name}</h3>
           <p className="text-muted-foreground mt-1 line-clamp-2 text-[13px] leading-relaxed">
@@ -48,7 +48,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <div className="mt-2 flex flex-wrap gap-1">
+      <div className="mt-2 flex flex-wrap gap-1 px-0.5">
         {project.tags.map((tag) => {
           const Icon = skillIcons[tag];
           const image = skillImages[tag];
