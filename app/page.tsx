@@ -97,8 +97,8 @@ function OrgLogo({ logo, mark, org }: { logo?: string; mark: string; org: string
 export default function Home() {
   return (
     <main className="flex flex-col gap-16">
-      <section id="home">
-        <div className="intro-reveal text-muted-foreground mb-6 flex items-center justify-center gap-3 text-[11px]">
+      <section id="home" className="relative">
+        <div className="intro-reveal text-muted-foreground absolute inset-x-0 -top-12 flex items-center justify-center gap-3 text-[11px] whitespace-nowrap">
           <Stats />
         </div>
         <div className="intro-reveal flex flex-wrap items-center gap-x-1 gap-y-2">
