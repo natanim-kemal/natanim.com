@@ -94,7 +94,7 @@ export default function Home() {
   return (
     <main className="flex flex-col gap-16">
       <section id="home">
-        <div className="intro-reveal">
+        <div className="intro-reveal flex items-center gap-1">
           <span className="relative block size-16 shrink-0 overflow-hidden rounded-[18px] border">
             <Image
               src="/ascii.webp"
@@ -105,18 +105,54 @@ export default function Home() {
               className="object-cover"
             />
           </span>
+          <svg
+            aria-hidden
+            viewBox="0 0 44 28"
+            className="doodle size-10 shrink-0 -rotate-3 overflow-visible text-[#e5484d]"
+          >
+            <path
+              pathLength="1"
+              d="M40,20 C30,25 16,23 9,14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              pathLength="1"
+              d="M9,14 l5,-1.5 M9,14 l1.5,5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="doodle-note font-hand -rotate-3 text-[19px] leading-none text-[#e0a400]">
+            hey, that&apos;s me!
+          </span>
         </div>
 
         <div className="intro-reveal mt-6" style={{ animationDelay: '80ms' }}>
           <h1 className="flex items-center gap-1.5 text-lg leading-tight font-medium tracking-[-0.02em]">
             Natanim Kemal
-            <svg role="img" aria-label="Verified" viewBox="0 0 24 24" className="size-4 shrink-0">
-              <circle cx="12" cy="12" r="10" fill="var(--brand)" />
+            <svg
+              role="img"
+              aria-label="Verified"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="size-4 shrink-0"
+            >
               <path
-                d="m8 12.5 2.6 2.6L16 9.5"
-                fill="none"
-                stroke="#fff"
-                strokeWidth="2"
+                d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+                fill="#1d9bf0"
+                stroke="#1d9bf0"
+                strokeWidth="1"
+                strokeLinejoin="round"
+              />
+              <path
+                d="m8.6 12.2 2.4 2.4 4.5-4.8"
+                stroke="#ffffff"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -167,8 +203,29 @@ export default function Home() {
           style={{ animationDelay: '240ms' }}
         >
           I build the systems products run on:{' '}
-          <span className="text-foreground font-medium">APIs, data, and defenses</span>, then ship
-          the interface that makes them feel simple.
+          <span className="text-foreground font-medium">
+            APIs, data, and{' '}
+            <span className="relative inline-block">
+              defenses
+              <svg
+                aria-hidden
+                viewBox="0 0 100 40"
+                preserveAspectRatio="none"
+                className="doodle text-brand pointer-events-none absolute -top-1 -left-1.5 h-[calc(100%+8px)] w-[calc(100%+12px)] overflow-visible"
+              >
+                <path
+                  pathLength="1"
+                  d="M9,20 C12,8 44,4 72,7 C92,9 97,18 90,27 C80,37 36,38 16,32 C6,29 4,20 13,13"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+            </span>
+          </span>
+          , then ship the interface that makes them feel simple.
         </p>
 
         <div
