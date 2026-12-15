@@ -288,7 +288,14 @@ export default function Home() {
             >
               INSA
             </a>
-            , frontend at RDX.
+            , frontend at{' '}
+            <span
+              className="font-medium underline underline-offset-4"
+              style={{ color: '#0a63ff', textDecorationColor: '#0a63ff' }}
+            >
+              RDX
+            </span>
+            .
           </p>
           <p>
             My sweet spot is where those meet:{' '}
@@ -515,9 +522,61 @@ export default function Home() {
       <section id="contact" className="flex flex-col gap-8">
         <Reveal>
           <div className="flex flex-col gap-3">
-            <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
-              Let&apos;s build something
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
+                Let&apos;s build something
+              </h2>
+              <div className="flex items-center gap-2 sm:gap-3">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  className="text-[#181717] transition-opacity hover:opacity-70 dark:text-white"
+                >
+                  <FaGithub aria-hidden className="size-3.5 sm:size-4" />
+                </a>
+                <a
+                  href={profile.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X"
+                  title="X"
+                  className="text-black transition-opacity hover:opacity-70 dark:text-white"
+                >
+                  <FaXTwitter aria-hidden className="size-3.5 sm:size-4" />
+                </a>
+                <a
+                  href={profile.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Telegram"
+                  title="Telegram"
+                  className="text-[#2AABEE] transition-opacity hover:opacity-70"
+                >
+                  <FaTelegram aria-hidden className="size-3.5 sm:size-4" />
+                </a>
+                <a
+                  href={profile.upwork}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Upwork"
+                  title="Upwork"
+                  className="text-[#14a800] transition-opacity hover:opacity-70"
+                >
+                  <SiUpwork aria-hidden className="size-3.5 sm:size-4" />
+                </a>
+                <a
+                  href={`mailto:${profile.email}`}
+                  aria-label="Email"
+                  title="Email"
+                  className="text-[#EA4335] transition-opacity hover:opacity-70"
+                >
+                  <Mail aria-hidden className="size-3.5 sm:size-4" />
+                </a>
+              </div>
+            </div>
             <p className="text-muted-foreground text-[15px] leading-[1.65] text-balance">
               I&apos;m open to backend, security, and product engineering roles and to select
               freelance works. If your team cares about the systems under the surface, my inbox is
@@ -538,56 +597,6 @@ export default function Home() {
                 LinkedIn
               </a>
               <UpworkLink className={secondaryButton} />
-            </div>
-            <div className="text-muted-foreground mt-1 flex items-center gap-3">
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                title="GitHub"
-                className="hover:text-foreground transition-colors"
-              >
-                <FaGithub aria-hidden className="size-4" />
-              </a>
-              <a
-                href={profile.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X"
-                title="X"
-                className="hover:text-foreground transition-colors"
-              >
-                <FaXTwitter aria-hidden className="size-4" />
-              </a>
-              <a
-                href={profile.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Telegram"
-                title="Telegram"
-                className="hover:text-foreground transition-colors"
-              >
-                <FaTelegram aria-hidden className="size-4" />
-              </a>
-              <a
-                href={profile.upwork}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Upwork"
-                title="Upwork"
-                className="hover:text-foreground transition-colors"
-              >
-                <SiUpwork aria-hidden className="size-4" />
-              </a>
-              <a
-                href={`mailto:${profile.email}`}
-                aria-label="Email"
-                title="Email"
-                className="hover:text-foreground transition-colors"
-              >
-                <Mail aria-hidden className="size-4" />
-              </a>
             </div>
           </div>
         </Reveal>
