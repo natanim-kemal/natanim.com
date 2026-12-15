@@ -9,6 +9,7 @@ import ContactButton from '@/components/portfolio/ContactButton';
 import ExperienceSummary from '@/components/portfolio/ExperienceSummary';
 import ProjectGrid from '@/components/portfolio/ProjectGrid';
 import Reveal from '@/components/portfolio/Reveal';
+import Stats from '@/components/portfolio/Stats';
 import SoundToggle from '@/components/portfolio/SoundToggle';
 import ThemeToggle from '@/components/portfolio/ThemeToggle';
 import Tip from '@/components/portfolio/Tip';
@@ -97,6 +98,9 @@ export default function Home() {
   return (
     <main className="flex flex-col gap-16">
       <section id="home">
+        <div className="intro-reveal text-muted-foreground mb-6 flex items-center justify-center gap-3 text-[11px]">
+          <Stats />
+        </div>
         <div className="intro-reveal flex flex-wrap items-center gap-x-1 gap-y-2">
           <span className="relative block size-16 shrink-0 overflow-hidden rounded-[18px] border">
             <Image
@@ -111,7 +115,7 @@ export default function Home() {
           <svg
             aria-hidden
             viewBox="0 0 44 28"
-            className="doodle size-8 shrink-0 -rotate-3 overflow-visible text-[#e5484d] sm:size-10"
+            className="doodle size-8 shrink-0 -rotate-3 overflow-visible text-[#c92a2a] sm:size-10"
           >
             <path
               pathLength="1"
@@ -130,8 +134,8 @@ export default function Home() {
               strokeLinecap="round"
             />
           </svg>
-          <span className="doodle-note font-hand -rotate-3 text-[17px] leading-none text-[#e5484d] sm:text-[19px]">
-            hey, that&apos;s me!
+          <span className="doodle-note font-hand -rotate-3 text-[17px] leading-none text-[#c92a2a] sm:text-[19px]">
+            hey, this&apos;s me!
           </span>
           <div className="ml-auto flex items-center gap-1">
             <Link
@@ -171,7 +175,7 @@ export default function Home() {
               />
             </svg>
           </h1>
-          <p className="text-muted-foreground mt-0.5 text-lg leading-tight font-medium tracking-[-0.02em]">
+          <p className="text-muted-foreground mt-0.5 text-lg leading-tight font-normal tracking-[-0.02em]">
             Backend &amp; security engineer
           </p>
         </div>
@@ -207,6 +211,16 @@ export default function Home() {
           <span className="inline-flex items-center gap-1.5">
             <MapPin aria-hidden className="size-3.5" />
             {profile.location}
+            <svg aria-hidden viewBox="0 0 18 12" className="h-3 w-[18px] shrink-0 rounded-[2px]">
+              <rect width="18" height="4" fill="#078930" />
+              <rect y="4" width="18" height="4" fill="#FCDD09" />
+              <rect y="8" width="18" height="4" fill="#DA121A" />
+              <circle cx="9" cy="6" r="3" fill="#0A63FF" />
+              <path
+                d="M9 4.2 9.53 5.85 11.27 5.85 9.87 6.87 10.4 8.52 9 7.5 7.6 8.52 8.13 6.87 6.73 5.85 8.47 5.85Z"
+                fill="#FCDD09"
+              />
+            </svg>
           </span>
           <LocalTime />
         </div>
@@ -274,7 +288,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
-              style={{ color: '#e5484d', textDecorationColor: '#e5484d' }}
+              style={{ color: '#c92a2a', textDecorationColor: '#c92a2a' }}
             >
               RELEX Solutions
             </a>
@@ -284,7 +298,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
-              style={{ color: '#e0a400', textDecorationColor: '#e0a400' }}
+              style={{ color: '#9a6700', textDecorationColor: '#9a6700' }}
             >
               INSA
             </a>
@@ -377,15 +391,15 @@ export default function Home() {
           </div>
         </Reveal>
         <Reveal delay={0.06}>
-          <div className="flex gap-2 sm:pl-[42px]">
+          <div className="flex flex-wrap gap-1.5 sm:pl-[42px]">
             {education.honors.map((honor, index) => {
               const cls =
-                'inline-flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border bg-card px-2.5 py-1 text-[12px] font-medium';
+                'inline-flex min-w-0 items-center gap-1 rounded-md border bg-card px-2 py-0.5 text-[11px] font-medium';
               const icon =
                 index === 0 ? (
-                  <Award className="size-3.5 shrink-0" />
+                  <Award className="size-3 shrink-0" />
                 ) : (
-                  <Trophy className="size-3.5 shrink-0" />
+                  <Trophy className="size-3 shrink-0" />
                 );
               if (!honor.url) {
                 return (
@@ -398,7 +412,7 @@ export default function Home() {
                 );
               }
               return (
-                <span key={honor.label} className="group relative flex min-w-0 flex-1">
+                <span key={honor.label} className="group relative flex min-w-0">
                   <a
                     href={honor.url}
                     target="_blank"
@@ -507,7 +521,7 @@ export default function Home() {
                 <div className="text-muted-foreground flex shrink-0 items-center gap-2 text-[12px]">
                   {repo.stars > 0 && (
                     <span className="flex items-center gap-1 tabular-nums">
-                      <Star className="size-3 fill-[#e0a400] text-[#e0a400]" />
+                      <Star className="size-3 fill-[#9a6700] text-[#9a6700]" />
                       {repo.stars}
                     </span>
                   )}
@@ -527,16 +541,6 @@ export default function Home() {
                 Let&apos;s build something
               </h2>
               <div className="flex items-center gap-2 sm:gap-3">
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  title="GitHub"
-                  className="text-[#181717] transition-opacity hover:opacity-70 dark:text-white"
-                >
-                  <FaGithub aria-hidden className="size-3.5 sm:size-4" />
-                </a>
                 <a
                   href={profile.x}
                   target="_blank"
@@ -574,6 +578,16 @@ export default function Home() {
                   className="text-[#EA4335] transition-opacity hover:opacity-70"
                 >
                   <Mail aria-hidden className="size-3.5 sm:size-4" />
+                </a>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  className="text-[#181717] transition-opacity hover:opacity-70 dark:text-white"
+                >
+                  <FaGithub aria-hidden className="size-3.5 sm:size-4" />
                 </a>
               </div>
             </div>
