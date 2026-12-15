@@ -75,7 +75,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         <Link
           href="/blog"
           aria-label="Back to Blog"
-          className="group text-muted-foreground hover:text-foreground focus-visible:ring-ring mb-6 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[13px] transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          className="group text-muted-foreground hover:text-brand focus-visible:ring-ring mb-6 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[13px] transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
           <ChevronLeft
             className="size-3 transition-transform group-hover:-translate-x-px"
@@ -87,7 +87,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <h1 className="text-xl leading-tight font-medium tracking-[-0.02em] md:text-2xl">
             {post.title}
           </h1>
-          <p className="text-muted-foreground text-[13px]">{formatPostDate(post.date)}</p>
+          <p className="text-brand text-[13px]">{formatPostDate(post.date)}</p>
         </div>
       </Reveal>
 
