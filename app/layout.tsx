@@ -74,7 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-background min-h-screen font-sans antialiased`}
       >
-        <div className="mx-auto w-full max-w-[480px] px-5 pt-16 pb-28 sm:pt-24">{children}</div>
+        <div className="mx-auto w-full max-w-[520px] px-5 pt-16 pb-28">{children}</div>
         <BottomNav />
         <ContactModal />
       </body>
