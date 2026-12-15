@@ -273,12 +273,10 @@ export default function Home() {
                       {job.org}
                     </span>
                   )}
-                  <span className="text-muted-foreground text-[15px]">
-                    {job.role} · {job.location}
-                  </span>
+                  <span className="text-muted-foreground text-[13px]">{job.role}</span>
                 </div>
                 <time
-                  className="text-muted-foreground shrink-0 text-[15px] whitespace-nowrap tabular-nums"
+                  className="text-muted-foreground shrink-0 text-[13px] whitespace-nowrap tabular-nums"
                   title={job.period}
                 >
                   <span className="hidden min-[420px]:inline">{job.period}</span>
