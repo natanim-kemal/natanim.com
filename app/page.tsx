@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { ArrowUpRight, Award, Mail, MapPin, Star, Trophy } from 'lucide-react';
 import { SiUpwork } from 'react-icons/si';
 import { FaGithub, FaLinkedinIn, FaTelegram, FaXTwitter } from 'react-icons/fa6';
@@ -8,6 +9,8 @@ import ContactButton from '@/components/portfolio/ContactButton';
 import ExperienceSummary from '@/components/portfolio/ExperienceSummary';
 import ProjectGrid from '@/components/portfolio/ProjectGrid';
 import Reveal from '@/components/portfolio/Reveal';
+import SoundToggle from '@/components/portfolio/SoundToggle';
+import ThemeToggle from '@/components/portfolio/ThemeToggle';
 import Tip from '@/components/portfolio/Tip';
 import { skillColors, skillIcons, skillImages } from '@/lib/tech-icons';
 import { education, experience, openSource, profile, projects, skillGroups } from '@/lib/portfolio';
@@ -67,11 +70,28 @@ function UpworkLink({ className, iconOnly = false }: { className: string; iconOn
   );
 }
 
-function SectionLabel({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+const tones = {
+  blue: 'bg-[#0a63ff]',
+  red: 'bg-[#e5484d]',
+  amber: 'bg-[#e0a400]',
+} as const;
+
+function SectionLabel({
+  children,
+  aside,
+  tone = 'blue',
+}: {
+  children: ReactNode;
+  aside?: ReactNode;
+  tone?: keyof typeof tones;
+}) {
   return (
     <Reveal>
       <div className="flex items-center justify-between">
-        <h2 className="text-muted-foreground text-[13px]">{children}</h2>
+        <h2 className="text-muted-foreground flex items-center gap-2 text-[13px]">
+          <span aria-hidden className={`size-1.5 rounded-full ${tones[tone]}`} />
+          {children}
+        </h2>
         {aside}
       </div>
     </Reveal>
@@ -94,7 +114,7 @@ export default function Home() {
   return (
     <main className="flex flex-col gap-16">
       <section id="home">
-        <div className="intro-reveal flex items-center gap-1">
+        <div className="intro-reveal flex flex-wrap items-center gap-x-1 gap-y-2">
           <span className="relative block size-16 shrink-0 overflow-hidden rounded-[18px] border">
             <Image
               src="/ascii.webp"
@@ -108,7 +128,7 @@ export default function Home() {
           <svg
             aria-hidden
             viewBox="0 0 44 28"
-            className="doodle size-10 shrink-0 -rotate-3 overflow-visible text-[#e5484d]"
+            className="doodle size-8 shrink-0 -rotate-3 overflow-visible text-[#e5484d] sm:size-10"
           >
             <path
               pathLength="1"
@@ -127,9 +147,19 @@ export default function Home() {
               strokeLinecap="round"
             />
           </svg>
-          <span className="doodle-note font-hand -rotate-3 text-[19px] leading-none text-[#e0a400]">
+          <span className="doodle-note font-hand -rotate-3 text-[17px] leading-none text-[#e5484d] sm:text-[19px]">
             hey, that&apos;s me!
           </span>
+          <div className="ml-auto flex items-center gap-1">
+            <Link
+              href="/blog"
+              className="decoration-border hover:decoration-foreground text-muted-foreground hover:text-foreground text-[13px] underline underline-offset-4 transition-colors"
+            >
+              Blog
+            </Link>
+            <SoundToggle />
+            <ThemeToggle />
+          </div>
         </div>
 
         <div className="intro-reveal mt-6" style={{ animationDelay: '80ms' }}>
@@ -240,7 +270,7 @@ export default function Home() {
       </section>
 
       <section id="about" className="flex flex-col gap-4">
-        <SectionLabel>About</SectionLabel>
+        <SectionLabel tone="blue">About</SectionLabel>
         <div className="text-muted-foreground space-y-4 text-[15px] leading-[1.65] text-pretty">
           <p>
             I&apos;m a software engineer based in Addis Ababa, Ethiopia. BSc in software engineering
@@ -250,6 +280,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
+              style={{ textDecorationColor: '#0a63ff' }}
             >
               Addis Ababa University
             </a>
@@ -260,6 +291,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
+              style={{ textDecorationColor: '#e5484d' }}
             >
               RELEX Solutions
             </a>
@@ -269,6 +301,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
+              style={{ textDecorationColor: '#e0a400' }}
             >
               INSA
             </a>
@@ -286,7 +319,7 @@ export default function Home() {
       </section>
 
       <section id="work" className="flex flex-col gap-4">
-        <SectionLabel>Experience</SectionLabel>
+        <SectionLabel tone="red">Experience</SectionLabel>
         <div className="flex flex-col">
           {experience.map((job, index) => (
             <Reveal key={job.org} delay={index * 0.04}>
@@ -332,7 +365,7 @@ export default function Home() {
       </section>
 
       <section id="education" className="flex flex-col gap-4">
-        <SectionLabel>Education</SectionLabel>
+        <SectionLabel tone="amber">Education</SectionLabel>
         <Reveal delay={0.03}>
           <div className="flex gap-3">
             <OrgLogo logo={education.logo} mark="AAU" org={education.org} />
@@ -409,7 +442,7 @@ export default function Home() {
       </section>
 
       <section id="skills" className="flex flex-col gap-4">
-        <SectionLabel>Stack</SectionLabel>
+        <SectionLabel tone="blue">Stack</SectionLabel>
         <Reveal>
           <div className="flex flex-col">
             {skillGroups.map((group) => (
@@ -461,7 +494,7 @@ export default function Home() {
       </section>
 
       <section id="open-source" className="flex flex-col gap-4">
-        <SectionLabel>Open source</SectionLabel>
+        <SectionLabel tone="amber">Open source</SectionLabel>
         <Reveal delay={0.03}>
           <div className="flex flex-col">
             {openSource.map((repo) => (
@@ -484,7 +517,7 @@ export default function Home() {
                 <div className="text-muted-foreground flex shrink-0 items-center gap-2 text-[12px]">
                   {repo.stars > 0 && (
                     <span className="flex items-center gap-1 tabular-nums">
-                      <Star className="size-3" />
+                      <Star className="size-3 fill-[#e0a400] text-[#e0a400]" />
                       {repo.stars}
                     </span>
                   )}
