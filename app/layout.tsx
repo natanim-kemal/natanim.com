@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import BottomNav from '@/components/portfolio/BottomNav';
 import ContactModal from '@/components/portfolio/ContactModal';
+import SiteBar from '@/components/portfolio/SiteBar';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -67,14 +68,17 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`,
+            __html: `try{var s=localStorage.getItem('skin');if(s)document.documentElement.dataset.skin=s;if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`,
           }}
         />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-background min-h-screen font-sans antialiased`}
       >
-        <div className="mx-auto w-full max-w-[520px] px-5 pt-16 pb-28">{children}</div>
+        <div className="mx-auto w-full max-w-[520px] px-5 pt-4 pb-28">
+          <SiteBar />
+          {children}
+        </div>
         <BottomNav />
         <ContactModal />
       </body>
