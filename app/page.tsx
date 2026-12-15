@@ -3,13 +3,11 @@ import type { ReactNode } from 'react';
 import { ArrowUpRight, Award, Mail, MapPin, Star, Trophy } from 'lucide-react';
 import { SiUpwork } from 'react-icons/si';
 import { FaGithub, FaLinkedinIn, FaTelegram, FaXTwitter } from 'react-icons/fa6';
-import Link from 'next/link';
 import LocalTime from '@/components/portfolio/LocalTime';
 import ContactButton from '@/components/portfolio/ContactButton';
 import ExperienceSummary from '@/components/portfolio/ExperienceSummary';
 import ProjectGrid from '@/components/portfolio/ProjectGrid';
 import Reveal from '@/components/portfolio/Reveal';
-import ThemeToggle from '@/components/portfolio/ThemeToggle';
 import Tip from '@/components/portfolio/Tip';
 import { skillColors, skillIcons, skillImages } from '@/lib/tech-icons';
 import { education, experience, openSource, profile, projects, skillGroups } from '@/lib/portfolio';
@@ -96,7 +94,7 @@ export default function Home() {
   return (
     <main className="flex flex-col gap-16">
       <section id="home">
-        <div className="intro-reveal flex items-start justify-between gap-4">
+        <div className="intro-reveal">
           <span className="relative block size-16 shrink-0 overflow-hidden rounded-[18px] border">
             <Image
               src="/ascii.webp"
@@ -107,19 +105,23 @@ export default function Home() {
               className="object-cover"
             />
           </span>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/blog"
-              className="decoration-border hover:decoration-foreground text-muted-foreground hover:text-foreground text-[13px] underline underline-offset-4 transition-colors"
-            >
-              Blog
-            </Link>
-            <ThemeToggle />
-          </div>
         </div>
 
         <div className="intro-reveal mt-6" style={{ animationDelay: '80ms' }}>
-          <h1 className="text-lg leading-tight font-medium tracking-[-0.02em]">Natanim Kemal</h1>
+          <h1 className="flex items-center gap-1.5 text-lg leading-tight font-medium tracking-[-0.02em]">
+            Natanim Kemal
+            <svg role="img" aria-label="Verified" viewBox="0 0 24 24" className="size-4 shrink-0">
+              <circle cx="12" cy="12" r="10" fill="var(--brand)" />
+              <path
+                d="m8 12.5 2.6 2.6L16 9.5"
+                fill="none"
+                stroke="#fff"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </h1>
           <p className="text-muted-foreground mt-0.5 text-lg leading-tight font-medium tracking-[-0.02em]">
             Backend &amp; security engineer
           </p>
@@ -367,23 +369,25 @@ export default function Home() {
                     const image = skillImages[item];
                     return (
                       <span key={item} className="inline-flex items-center gap-1.5 text-[13px]">
-                        {image ? (
-                          <Image
-                            src={image}
-                            alt=""
-                            width={12}
-                            height={12}
-                            className="size-3 shrink-0 object-contain"
-                          />
-                        ) : Icon ? (
-                          <Icon
-                            aria-hidden
-                            className="size-3 shrink-0"
-                            style={{ color: skillColors[item] || 'currentColor' }}
-                          />
-                        ) : (
-                          <span className="bg-muted-foreground/50 size-1 shrink-0 rounded-full" />
-                        )}
+                        <span className="bg-card flex size-5 shrink-0 items-center justify-center rounded-full border">
+                          {image ? (
+                            <Image
+                              src={image}
+                              alt=""
+                              width={12}
+                              height={12}
+                              className="size-3 object-contain"
+                            />
+                          ) : Icon ? (
+                            <Icon
+                              aria-hidden
+                              className="size-3"
+                              style={{ color: skillColors[item] || 'currentColor' }}
+                            />
+                          ) : (
+                            <span className="bg-muted-foreground/50 size-1 rounded-full" />
+                          )}
+                        </span>
                         {item}
                       </span>
                     );
@@ -437,16 +441,16 @@ export default function Home() {
 
       <section id="contact" className="flex flex-col gap-8">
         <Reveal>
-          <div className="grid grid-cols-1 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4">
+          <div className="flex flex-col gap-3">
             <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
               Let&apos;s build something
             </h2>
-            <p className="text-muted-foreground text-[15px] leading-[1.65] text-balance sm:col-span-2">
+            <p className="text-muted-foreground text-[15px] leading-[1.65] text-balance">
               I&apos;m open to backend, security, and product engineering roles and to select
               freelance works. If your team cares about the systems under the surface, my inbox is
               open.
             </p>
-            <div className="mt-1 flex flex-wrap items-center gap-2 sm:col-span-2">
+            <div className="mt-1 flex flex-wrap items-center gap-2">
               <ContactButton className={primaryButton}>
                 <Mail className="size-3.5" />
                 {profile.email}
@@ -462,7 +466,7 @@ export default function Home() {
               </a>
               <UpworkLink className={secondaryButton} />
             </div>
-            <div className="text-muted-foreground flex items-center gap-3 sm:col-start-2 sm:row-start-1">
+            <div className="text-muted-foreground mt-1 flex items-center gap-3">
               <a
                 href={profile.github}
                 target="_blank"
