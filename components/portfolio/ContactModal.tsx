@@ -6,8 +6,8 @@ import { AlertCircle, CheckCircle2, Loader2, Send, X } from 'lucide-react';
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
 const field =
-  'w-full rounded-lg border bg-background px-3 py-2 font-sans text-sm outline-none ring-ring transition-all placeholder:text-muted-foreground/60 focus:ring-2';
-const label = 'text-xs text-muted-foreground';
+  'w-full rounded-lg border bg-background px-3 py-2 font-sans text-[14px] outline-none ring-ring transition-all placeholder:text-muted-foreground/60 focus:ring-2';
+const label = 'text-[12px] text-muted-foreground';
 
 // staggered entrance for the form rows
 const step = (ms: number) => ({
@@ -78,13 +78,13 @@ export default function ContactModal() {
         type="button"
         aria-label="Close contact form"
         onClick={() => setOpen(false)}
-        className="animate-in fade-in bg-foreground/30 absolute inset-0 duration-200 backdrop-blur-sm"
+        className="animate-in fade-in bg-foreground/30 absolute inset-0 backdrop-blur-sm duration-200"
       />
 
       <div className="animate-in fade-in zoom-in-95 slide-in-from-bottom-4 bg-background relative w-full max-w-md rounded-2xl border p-6 shadow-2xl duration-300 sm:p-7">
         <div className="animate-in fade-in slide-in-from-right-2 flex items-start justify-between duration-300">
           <div>
-            <h2 className="text-lg font-bold tracking-tight">Send me a message</h2>
+            <h2 className="text-base font-medium tracking-tight">Send me a message</h2>
             <p className="text-muted-foreground mt-1 text-xs">
               It lands straight in my Telegram, no spam inbox.
             </p>
@@ -93,7 +93,7 @@ export default function ContactModal() {
             type="button"
             aria-label="Close"
             onClick={() => setOpen(false)}
-            className="text-muted-foreground hover:text-foreground -mr-1 rounded-md p-1 transition-colors hover:bg-muted"
+            className="text-muted-foreground hover:text-foreground hover:bg-muted -mr-1 rounded-md p-1 transition-colors"
           >
             <X className="size-4" />
           </button>
@@ -107,7 +107,10 @@ export default function ContactModal() {
           </div>
         ) : (
           <form onSubmit={submit} className="mt-5 flex flex-col gap-4">
-            <div className="animate-in fade-in slide-in-from-bottom-2 duration-300" style={step(60)}>
+            <div
+              className="animate-in fade-in slide-in-from-bottom-2 duration-300"
+              style={step(60)}
+            >
               <label htmlFor="contact-name" className={label}>
                 Name
               </label>
@@ -120,7 +123,10 @@ export default function ContactModal() {
                 className={`${field} mt-1.5`}
               />
             </div>
-            <div className="animate-in fade-in slide-in-from-bottom-2 duration-300" style={step(120)}>
+            <div
+              className="animate-in fade-in slide-in-from-bottom-2 duration-300"
+              style={step(120)}
+            >
               <label htmlFor="contact-email" className={label}>
                 Email
               </label>
@@ -134,7 +140,10 @@ export default function ContactModal() {
                 className={`${field} mt-1.5`}
               />
             </div>
-            <div className="animate-in fade-in slide-in-from-bottom-2 duration-300" style={step(180)}>
+            <div
+              className="animate-in fade-in slide-in-from-bottom-2 duration-300"
+              style={step(180)}
+            >
               <label htmlFor="contact-message" className={label}>
                 Message
               </label>
@@ -145,12 +154,12 @@ export default function ContactModal() {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Tell me about the project, role, or idea..."
-                className={`${field} resize-none mt-1.5`}
+                className={`${field} mt-1.5 resize-none`}
               />
             </div>
 
             {status === 'error' && (
-              <div className="animate-in fade-in bg-red-500/10 text-red-600 dark:text-red-400 flex items-center gap-2 rounded-lg border border-red-500/30 px-3 py-2 text-xs duration-200">
+              <div className="animate-in fade-in flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600 duration-200 dark:text-red-400">
                 <AlertCircle className="size-3.5 shrink-0" />
                 {error}
               </div>
@@ -159,7 +168,7 @@ export default function ContactModal() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="bg-primary text-primary-foreground inline-flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-medium transition-all hover:opacity-90 disabled:opacity-60"
+              className="bg-primary text-primary-foreground inline-flex h-9 items-center justify-center gap-2 rounded-full text-[13px] font-medium transition-all hover:opacity-90 disabled:opacity-60"
             >
               {status === 'sending' ? (
                 <Loader2 className="size-4 animate-spin" />
