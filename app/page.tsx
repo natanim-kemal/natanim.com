@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Fragment, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowUp, ArrowUpRight, Award, Mail, MapPin, Star, Trophy } from 'lucide-react';
 import { SiUpwork } from 'react-icons/si';
@@ -462,58 +462,63 @@ export default function Home() {
       <section id="skills" className="flex flex-col gap-4">
         <SectionLabel tone="blue">Stack</SectionLabel>
         <Reveal>
-          <div className="grid grid-cols-[52px_repeat(3,auto)] justify-between gap-1 sm:grid-cols-[52px_repeat(3,minmax(0,1fr))]">
-            {(() => {
-              let cursor = 1;
-              return skillGroups.map((group) => {
-                const start = cursor;
-                cursor += Math.ceil(group.items.length / 3);
-                return (
-                  <Fragment key={group.label}>
-                    <span
-                      className="text-muted-foreground col-start-1 pt-1 text-[11px]"
-                      style={{ gridRowStart: start }}
-                    >
-                      {group.label}
-                    </span>
-                    {group.items.map((item, index) => {
-                      const Icon = skillIcons[item];
-                      const image = skillImages[item];
-                      return (
-                        <span
-                          key={item}
-                          className="border-border bg-card flex min-w-0 items-center gap-0.5 rounded-[4px] border px-1 py-0.5 text-[11px] sm:text-[12px]"
-                          style={{
-                            gridColumnStart: 2 + (index % 3),
-                            gridRowStart: start + Math.floor(index / 3),
-                          }}
+          <table className="border-border w-full table-fixed border-collapse border-r border-b text-left">
+            <tbody>
+              {skillGroups.map((group) => {
+                const rows = Math.ceil(group.items.length / 3);
+                return Array.from({ length: rows }, (_, r) => {
+                  const slice = group.items.slice(r * 3, r * 3 + 3);
+                  return (
+                    <tr key={`${group.label}-${r}`} className="border-border border-t">
+                      {r === 0 && (
+                        <th
+                          rowSpan={rows}
+                          scope="rowgroup"
+                          className="text-muted-foreground border-border w-1/5 border-r px-1 py-1.5 align-top text-[11px] font-normal whitespace-nowrap sm:px-2.5 sm:text-[12px]"
                         >
-                          {image ? (
-                            <Image
-                              src={image}
-                              alt=""
-                              width={10}
-                              height={10}
-                              className="size-2.5 shrink-0 object-contain"
-                            />
-                          ) : Icon ? (
-                            <Icon
-                              aria-hidden
-                              className="size-2.5 shrink-0"
-                              style={{ color: skillColors[item] || 'currentColor' }}
-                            />
-                          ) : (
-                            <span className="bg-muted-foreground/50 size-1 shrink-0 rounded-full" />
-                          )}
-                          <span className="truncate">{item}</span>
-                        </span>
-                      );
-                    })}
-                  </Fragment>
-                );
-              });
-            })()}
-          </div>
+                          {group.label}
+                        </th>
+                      )}
+                      {slice.map((item) => {
+                        const Icon = skillIcons[item];
+                        const image = skillImages[item];
+                        return (
+                          <td
+                            key={item}
+                            className="border-border border-l px-0.5 py-1.5 text-[12px] whitespace-nowrap sm:px-2.5 sm:text-[13px]"
+                          >
+                            <span className="flex min-w-0 items-center justify-center gap-0.5 sm:gap-1.5">
+                              {image ? (
+                                <Image
+                                  src={image}
+                                  alt=""
+                                  width={10}
+                                  height={10}
+                                  className="size-2.5 shrink-0 object-contain"
+                                />
+                              ) : Icon ? (
+                                <Icon
+                                  aria-hidden
+                                  className="size-2.5 shrink-0"
+                                  style={{ color: skillColors[item] || 'currentColor' }}
+                                />
+                              ) : (
+                                <span className="bg-muted-foreground/50 size-1 shrink-0 rounded-full" />
+                              )}
+                              <span className="truncate">{item}</span>
+                            </span>
+                          </td>
+                        );
+                      })}
+                      {Array.from({ length: 3 - slice.length }, (_, i) => (
+                        <td key={`empty-${i}`} className="border-border border-l" />
+                      ))}
+                    </tr>
+                  );
+                });
+              })}
+            </tbody>
+          </table>
         </Reveal>
       </section>
 

@@ -111,7 +111,7 @@ export const education = {
 export const skillGroups = [
   {
     label: 'Languages',
-    items: ['TypeScript', 'Python', 'Go', 'JavaScript', 'Dart', 'PowerShell'],
+    items: ['TypeScript', 'Python', 'Go', 'JavaScript', 'Dart', 'bash'],
   },
   {
     label: 'Backend',
@@ -140,7 +140,7 @@ export const skillGroups = [
   },
   {
     label: 'Security',
-    items: ['Wireshark', 'Metasploit', 'ModSecurity', 'OWASP CRS', 'Coraza WAF', 'Wazuh', 'SIEM'],
+    items: ['Wireshark', 'Metasploit', 'ModSecurity', 'OWASP CRS', 'Coraza WAF', 'Wazuh'],
   },
   {
     label: 'Product',
