@@ -71,11 +71,25 @@ function UpworkLink({ className, iconOnly = false }: { className: string; iconOn
   );
 }
 
-function SectionLabel({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
+const tones = {
+  blue: 'text-[#0a63ff] dark:text-[#4d8dff]',
+  red: 'text-[#c92a2a] dark:text-[#f26d6d]',
+  amber: 'text-[#9a6700] dark:text-[#e0a400]',
+} as const;
+
+function SectionLabel({
+  children,
+  aside,
+  tone = 'blue',
+}: {
+  children: ReactNode;
+  aside?: ReactNode;
+  tone?: keyof typeof tones;
+}) {
   return (
     <Reveal>
       <div className="flex items-center justify-between">
-        <h2 className="text-muted-foreground text-[13px]">{children}</h2>
+        <h2 className={`text-[13px] ${tones[tone]}`}>{children}</h2>
         {aside}
       </div>
     </Reveal>
@@ -267,7 +281,7 @@ export default function Home() {
       </section>
 
       <section id="about" className="flex flex-col gap-4">
-        <SectionLabel>About</SectionLabel>
+        <SectionLabel tone="blue">About</SectionLabel>
         <div className="text-muted-foreground space-y-4 text-[15px] leading-[1.65] text-pretty">
           <p>
             I&apos;m a software engineer based in Addis Ababa, Ethiopia. BSc in software engineering
@@ -323,7 +337,7 @@ export default function Home() {
       </section>
 
       <section id="work" className="flex flex-col gap-4">
-        <SectionLabel>Experience</SectionLabel>
+        <SectionLabel tone="red">Experience</SectionLabel>
         <div className="flex flex-col">
           {experience.map((job, index) => (
             <Reveal key={job.org} delay={index * 0.04}>
@@ -369,7 +383,7 @@ export default function Home() {
       </section>
 
       <section id="education" className="flex flex-col gap-4">
-        <SectionLabel>Education</SectionLabel>
+        <SectionLabel tone="amber">Education</SectionLabel>
         <Reveal delay={0.03}>
           <div className="flex gap-3">
             <OrgLogo logo={education.logo} mark="AAU" org={education.org} />
@@ -446,7 +460,7 @@ export default function Home() {
       </section>
 
       <section id="skills" className="flex flex-col gap-4">
-        <SectionLabel>Stack</SectionLabel>
+        <SectionLabel tone="blue">Stack</SectionLabel>
         <Reveal>
           <div className="divide-border flex flex-col divide-y">
             {skillGroups.map((group) => (
@@ -496,7 +510,7 @@ export default function Home() {
       </section>
 
       <section id="open-source" className="flex flex-col gap-4">
-        <SectionLabel>Open source</SectionLabel>
+        <SectionLabel tone="amber">Open source</SectionLabel>
         <Reveal delay={0.03}>
           <div className="flex flex-col">
             {openSource.map((repo) => (
