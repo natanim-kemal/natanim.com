@@ -23,6 +23,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-signal: var(--signal);
+  --color-brand: var(--brand);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -47,6 +48,7 @@
   --input: #e6e6e6;
   --ring: #b5b5b5;
   --signal: #30a46c;
+  --brand: #0a63ff;
   --selection: #e6e6e6;
 }
 
@@ -69,7 +71,47 @@
   --input: #333333;
   --ring: #575757;
   --signal: #30a46c;
+  --brand: #3b82f6;
   --selection: #333333;
+}
+
+/* V1 skin: an approximation of the original look, toggled from the site bar. */
+[data-skin='v1'] {
+  --background: #0b0b0e;
+  --foreground: #f4f4f5;
+  --card: #121216;
+  --card-foreground: #f4f4f5;
+  --popover: #121216;
+  --popover-foreground: #f4f4f5;
+  --primary: #fafafa;
+  --primary-foreground: #0b0b0e;
+  --secondary: #1b1b20;
+  --secondary-foreground: #f4f4f5;
+  --muted: #1b1b20;
+  --muted-foreground: #a1a1aa;
+  --accent: #232329;
+  --accent-foreground: #f4f4f5;
+  --border: #26262c;
+  --input: #2a2a31;
+  --ring: #52525b;
+  --brand: #3b82f6;
+  --selection: #1e3a8a;
+}
+
+[data-skin='v1'] body {
+  background-image: radial-gradient(oklch(0.62 0 0 / 16%) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+[data-skin='v1'] h1 {
+  font-size: 1.875rem;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+[data-skin='v1'] article {
+  border-radius: 0.75rem;
 }
 
 @layer base {
