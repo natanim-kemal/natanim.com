@@ -462,7 +462,7 @@ export default function Home() {
       <section id="skills" className="flex flex-col gap-4">
         <SectionLabel tone="blue">Stack</SectionLabel>
         <Reveal>
-          <table className="border-border border-collapse border-r border-b text-left sm:w-full sm:table-fixed">
+          <table className="border-border w-full table-fixed border-collapse border-r border-b text-left">
             <tbody>
               {skillGroups.map((group) => {
                 const rows = Math.ceil(group.items.length / 3);
@@ -474,7 +474,7 @@ export default function Home() {
                         <th
                           rowSpan={rows}
                           scope="rowgroup"
-                          className="text-muted-foreground border-border w-px border-r px-1 py-1.5 align-top text-[11px] font-normal whitespace-nowrap sm:w-1/4 sm:px-2.5 sm:text-[12px]"
+                          className="text-muted-foreground border-border w-1/5 border-r px-1 py-1.5 align-top text-[11px] font-normal whitespace-nowrap sm:px-2.5 sm:text-[12px]"
                         >
                           {group.label}
                         </th>
@@ -485,9 +485,9 @@ export default function Home() {
                         return (
                           <td
                             key={item}
-                            className="border-border border-l px-1 py-1.5 text-[12px] whitespace-nowrap sm:px-2.5 sm:text-[13px]"
+                            className="border-border border-l px-0.5 py-1.5 text-[12px] whitespace-nowrap sm:px-2.5 sm:text-[13px]"
                           >
-                            <span className="flex min-w-0 items-center gap-1.5">
+                            <span className="flex min-w-0 items-center justify-center gap-0.5 sm:gap-1.5">
                               {image ? (
                                 <Image
                                   src={image}
@@ -505,7 +505,7 @@ export default function Home() {
                               ) : (
                                 <span className="bg-muted-foreground/50 size-1 shrink-0 rounded-full" />
                               )}
-                              {item}
+                              <span className="truncate">{item}</span>
                             </span>
                           </td>
                         );
