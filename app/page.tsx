@@ -474,7 +474,7 @@ export default function Home() {
                         <th
                           rowSpan={rows}
                           scope="rowgroup"
-                          className="text-muted-foreground border-border border-r px-1 py-1 align-top text-[11px] font-normal whitespace-nowrap sm:px-2 sm:text-[12px]"
+                          className="text-muted-foreground border-border border-r px-1 py-1.5 align-top text-[11px] font-normal whitespace-nowrap sm:px-2.5 sm:text-[12px]"
                         >
                           {group.label}
                         </th>
@@ -485,9 +485,9 @@ export default function Home() {
                         return (
                           <td
                             key={item}
-                            className="border-border border-l px-1 py-1 text-[11px] whitespace-nowrap sm:px-2 sm:text-[12px]"
+                            className="border-border border-l px-1 py-1.5 text-[12px] whitespace-nowrap sm:px-2.5 sm:text-[13px]"
                           >
-                            <span className="flex min-w-0 items-center gap-1">
+                            <span className="flex min-w-0 items-center gap-1.5">
                               {image ? (
                                 <Image
                                   src={image}
