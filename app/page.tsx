@@ -448,41 +448,36 @@ export default function Home() {
       <section id="skills" className="flex flex-col gap-4">
         <SectionLabel>Stack</SectionLabel>
         <Reveal>
-          <div className="flex flex-col">
+          <div className="divide-border flex flex-col divide-y">
             {skillGroups.map((group) => (
-              <div
-                key={group.label}
-                className="hover:bg-muted flex gap-4 rounded-md px-2 py-2.5 transition-colors"
-              >
-                <span className="text-muted-foreground w-16 shrink-0 pt-px text-[13px]">
-                  {group.label}
-                </span>
-                <div className="flex min-w-0 flex-wrap gap-x-3 gap-y-1.5">
+              <div key={group.label} className="grid grid-cols-[64px_minmax(0,1fr)] gap-3 py-2">
+                <span className="text-muted-foreground pt-px text-[13px]">{group.label}</span>
+                <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 sm:grid-cols-3">
                   {group.items.map((item) => {
                     const Icon = skillIcons[item];
                     const image = skillImages[item];
                     return (
-                      <span key={item} className="inline-flex items-center gap-1.5 text-[13px]">
-                        <span className="bg-card flex size-5 shrink-0 items-center justify-center rounded-full border">
+                      <span key={item} className="flex min-w-0 items-center gap-1.5 text-[13px]">
+                        <span className="bg-card flex size-4 shrink-0 items-center justify-center rounded-full border">
                           {image ? (
                             <Image
                               src={image}
                               alt=""
-                              width={12}
-                              height={12}
-                              className="size-3 object-contain"
+                              width={10}
+                              height={10}
+                              className="size-2.5 object-contain"
                             />
                           ) : Icon ? (
                             <Icon
                               aria-hidden
-                              className="size-3"
+                              className="size-2.5"
                               style={{ color: skillColors[item] || 'currentColor' }}
                             />
                           ) : (
                             <span className="bg-muted-foreground/50 size-1 rounded-full" />
                           )}
                         </span>
-                        {item}
+                        <span className="truncate">{item}</span>
                       </span>
                     );
                   })}
