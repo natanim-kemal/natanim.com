@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import ProjectCard from '@/components/portfolio/ProjectCard';
 import type { Project } from '@/lib/portfolio';
@@ -10,6 +10,7 @@ const navButton =
 
 export default function ProjectGrid({ projects }: { projects: Project[] }) {
   const strip = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
 
   const scrollBy = (direction: 1 | -1) => {
     const el = strip.current;
@@ -19,10 +20,32 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
     el.scrollBy({ left: direction * step, behavior: 'smooth' });
   };
 
+  const track = () => {
+    const el = strip.current;
+    if (!el) return;
+    const center = el.getBoundingClientRect().x + el.clientWidth / 2;
+    let best = 0;
+    let bestDistance = Infinity;
+    [...el.children].forEach((child, index) => {
+      const box = child.getBoundingClientRect();
+      const distance = Math.abs(box.x + box.width / 2 - center);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = index;
+      }
+    });
+    setActive(best);
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-muted-foreground text-[13px]">Selected work</h2>
+        <div className="flex items-baseline gap-2">
+          <h2 className="text-muted-foreground text-[13px]">Selected work</h2>
+          <span className="text-muted-foreground text-[12px] tabular-nums">
+            {active + 1}/{projects.length}
+          </span>
+        </div>
         <div className="flex gap-1.5">
           <button
             type="button"
@@ -45,6 +68,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
 
       <div
         ref={strip}
+        onScroll={track}
         className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[max(0px,calc((100%_+_40px_-_min(85vw,520px))_/_2))] pb-1"
       >
         {projects.map((project) => (
