@@ -75,36 +75,39 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         <Link
           href="/blog"
           aria-label="Back to Blog"
-          className="group mb-6 inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group text-muted-foreground hover:text-brand focus-visible:ring-ring mb-6 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[13px] transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
-          <ChevronLeft className="size-3 transition-transform group-hover:-translate-x-px" aria-hidden />
+          <ChevronLeft
+            className="size-3 transition-transform group-hover:-translate-x-px"
+            aria-hidden
+          />
           Back to Blog
         </Link>
-        <div className="flex flex-col gap-4">
-          <h1 className="text-3xl font-semibold leading-tight tracking-tighter md:text-4xl">
+        <div className="flex flex-col gap-3">
+          <h1 className="text-xl leading-tight font-medium tracking-[-0.02em] md:text-2xl">
             {post.title}
           </h1>
-          <p className="text-sm text-muted-foreground">{formatPostDate(post.date)}</p>
+          <p className="text-brand text-[13px]">{formatPostDate(post.date)}</p>
         </div>
       </Reveal>
 
       <div
-        className="my-6 h-px w-full bg-border"
+        className="bg-border my-6 h-px w-full"
         style={{
           maskImage: 'linear-gradient(90deg, transparent, black 8%, black 92%, transparent)',
           WebkitMaskImage: 'linear-gradient(90deg, transparent, black 8%, black 92%, transparent)',
         }}
       />
 
-      <article className="prose max-w-none text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert prose-headings:text-foreground prose-a:text-foreground prose-strong:text-foreground prose-code:text-foreground prose-li:marker:text-muted-foreground">
+      <article className="prose prose-sm dark:prose-invert text-muted-foreground prose-headings:text-foreground prose-a:text-foreground prose-strong:text-foreground prose-code:text-foreground prose-li:marker:text-muted-foreground max-w-none font-sans leading-relaxed text-pretty">
         <MDXRemote source={post.content} />
       </article>
 
-      <div className="my-6 h-px w-full bg-border" aria-hidden />
+      <div className="bg-border my-6 h-px w-full" aria-hidden />
 
       <Reveal>
-        <h2 className="text-xl font-semibold tracking-tighter">Discussion</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h2 className="text-base font-medium tracking-tight">Discussion</h2>
+        <p className="text-muted-foreground mt-1 text-[13px]">
           Sign in with GitHub to join the conversation.
         </p>
       </Reveal>

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronRight } from 'lucide-react';
 
 export default function ExperienceSummary({
   summary,
@@ -13,38 +12,43 @@ export default function ExperienceSummary({
   const [open, setOpen] = useState(false);
 
   if (!details?.length) {
-    return (
-      <p className="text-muted-foreground mt-2 max-w-md text-sm leading-relaxed">{summary}</p>
-    );
+    return <p className="text-foreground/75 mt-1 text-[13px] leading-[1.65]">{summary}</p>;
   }
 
   return (
-    <div className="mt-2 max-w-md">
+    <div className="mt-1">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="group flex w-full cursor-pointer items-start gap-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group focus-visible:ring-ring flex w-full cursor-pointer items-start text-left focus-visible:ring-2 focus-visible:outline-none"
       >
-        <ChevronRight
-          className={`text-muted-foreground group-hover:text-foreground mt-1 size-3.5 shrink-0 transition-transform duration-200 ${
-            open ? 'rotate-90' : ''
-          }`}
-        />
-        <span className="text-muted-foreground text-sm leading-relaxed">{summary}</span>
+        <span className="text-foreground/75 group-hover:text-foreground text-[13px] leading-[1.65] transition-colors">
+          {summary}
+        </span>
       </button>
-      {open && (
-        <ul className="mt-2 ml-1 flex flex-col gap-1.5 pl-4">
-          {details.map((item) => (
-            <li
-              key={item}
-              className="text-muted-foreground relative text-sm leading-relaxed before:text-foreground/40 before:absolute before:-left-4 before:content-['✓']"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
-      )}
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <ul
+            className={`mt-2 flex flex-col gap-1.5 transition-all duration-300 ease-out ${
+              open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'
+            }`}
+          >
+            {details.map((item) => (
+              <li key={item} className="text-foreground/75 flex gap-2 text-[13px] leading-[1.65]">
+                <span aria-hidden className="text-muted-foreground">
+                  -
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   );
 }

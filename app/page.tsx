@@ -1,31 +1,49 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { ArrowUpRight, Award, Mail, MapPin, PenLine, Star, Trophy } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUp, ArrowUpRight, Award, Mail, MapPin, Star, Trophy } from 'lucide-react';
 import { SiUpwork } from 'react-icons/si';
 import { FaGithub, FaLinkedinIn, FaTelegram, FaXTwitter } from 'react-icons/fa6';
-import { FaTelegramPlane } from 'react-icons/fa';
-import Link from 'next/link';
 import LocalTime from '@/components/portfolio/LocalTime';
 import ContactButton from '@/components/portfolio/ContactButton';
 import ExperienceSummary from '@/components/portfolio/ExperienceSummary';
 import ProjectGrid from '@/components/portfolio/ProjectGrid';
 import Reveal from '@/components/portfolio/Reveal';
+import Stats from '@/components/portfolio/Stats';
+import SoundToggle from '@/components/portfolio/SoundToggle';
+import ThemeToggle from '@/components/portfolio/ThemeToggle';
+import Tip from '@/components/portfolio/Tip';
 import { skillColors, skillIcons, skillImages } from '@/lib/tech-icons';
-import {
-  education,
-  experience,
-  openSource,
-  profile,
-  projects,
-  skillGroups,
-} from '@/lib/portfolio';
+import { education, experience, openSource, profile, projects, skillGroups } from '@/lib/portfolio';
 
 const primaryButton =
-  'inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  'inline-flex h-8 items-center gap-2 rounded-full bg-primary px-3 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 const secondaryButton =
-  'inline-flex h-9 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  'inline-flex h-8 items-center gap-2 rounded-full border px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 const inlineLink =
   'font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground';
+function SocialLink({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring group relative flex size-7 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
+    >
+      {children}
+      <Tip label={label} />
+    </a>
+  );
+}
 
 function UpworkLink({ className, iconOnly = false }: { className: string; iconOnly?: boolean }) {
   return (
@@ -38,33 +56,41 @@ function UpworkLink({ className, iconOnly = false }: { className: string; iconOn
     >
       {iconOnly ? (
         <>
-          <SiUpwork aria-hidden className="size-4" style={{ color: '#14a800' }} />
-          <ArrowUpRight className="text-muted-foreground size-3.5" />
-          <span
-            aria-hidden
-            className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 translate-y-1 scale-95 rounded-xl bg-primary px-4 py-2 text-sm whitespace-nowrap text-primary-foreground opacity-0 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] transition-all delay-0 duration-150 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-hover:delay-100"
-          >
-            Hire me on Upwork
-          </span>
+          <SiUpwork aria-hidden className="size-3.5" style={{ color: '#14a800' }} />
+          <ArrowUpRight className="text-muted-foreground size-3" />
+          <Tip label="Hire me on Upwork" />
         </>
       ) : (
         <>
           Hire me on
-          <SiUpwork aria-hidden className="size-3.5" style={{ color: '#14a800' }} />
-          <ArrowUpRight className="size-4" />
+          <SiUpwork aria-hidden className="size-3" style={{ color: '#14a800' }} />
+          <ArrowUpRight className="size-3.5" />
         </>
       )}
     </a>
   );
 }
 
+const tones = {
+  blue: 'text-[#0a63ff] dark:text-[#4d8dff]',
+  red: 'text-[#c92a2a] dark:text-[#f26d6d]',
+  amber: 'text-[#9a6700] dark:text-[#e0a400]',
+} as const;
 
-function SectionTitle({ index, children }: { index: string; children: ReactNode }) {
+function SectionLabel({
+  children,
+  aside,
+  tone = 'blue',
+}: {
+  children: ReactNode;
+  aside?: ReactNode;
+  tone?: keyof typeof tones;
+}) {
   return (
     <Reveal>
-      <div className="flex items-baseline gap-3">
-        <span className="font-mono text-[10px] tracking-widest text-blue-700 dark:text-blue-300">{index}</span>
-        <h2 className="text-xl font-bold">{children}</h2>
+      <div className="flex items-center justify-between">
+        <h2 className={`text-[13px] ${tones[tone]}`}>{children}</h2>
+        {aside}
       </div>
     </Reveal>
   );
@@ -72,11 +98,11 @@ function SectionTitle({ index, children }: { index: string; children: ReactNode 
 
 function OrgLogo({ logo, mark, org }: { logo?: string; mark: string; org: string }) {
   return (
-    <span className="bg-background relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border">
+    <span className="bg-card relative flex size-[30px] shrink-0 items-center justify-center overflow-hidden rounded-lg border">
       {logo ? (
-        <Image src={logo} alt={`${org} logo`} fill sizes="40px" className="object-cover" />
+        <Image src={logo} alt={`${org} logo`} fill sizes="30px" className="object-cover" />
       ) : (
-        <span className="font-mono text-[10px] font-semibold tracking-tight">{mark}</span>
+        <span className="font-mono text-[9px] font-semibold tracking-tight">{mark}</span>
       )}
     </span>
   );
@@ -84,71 +110,188 @@ function OrgLogo({ logo, mark, org }: { logo?: string; mark: string; org: string
 
 export default function Home() {
   return (
-    <main className="flex min-h-dvh flex-col gap-14 sm:gap-16">
-      <section id="home">
-        <div className="flex flex-row items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-col gap-4">
-            <h1 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl">
-              Hi, I&apos;m Natanim
-            </h1>
-            <div className="bg-muted/60 inline-flex w-full max-w-full items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm sm:w-fit sm:justify-start sm:gap-2 sm:px-3">
-              <MapPin aria-hidden className="size-3.5 shrink-0 text-green-500" />
-              <span className="group relative font-medium">
-                {profile.location}
-                <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 translate-y-1 scale-95 rounded-xl bg-primary px-4 py-2 text-sm whitespace-nowrap text-primary-foreground opacity-0 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] transition-all delay-0 duration-150 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-hover:delay-100">
-                  UTC + 3
-                </span>
-              </span>
-              <span className="text-muted-foreground">·</span>
-              <span className="text-muted-foreground flex items-center gap-1">
-                <LocalTime />
-              </span>
-            </div>
-          </div>
-          <span className="relative block size-20 shrink-0 overflow-hidden rounded-full border shadow-lg sm:size-28 md:size-32">
+    <main className="flex flex-col gap-16">
+      <section id="home" className="relative">
+        <div className="intro-reveal text-muted-foreground absolute inset-x-0 -top-12 flex items-center justify-center gap-3 text-[11px] whitespace-nowrap">
+          <Stats />
+        </div>
+        <div className="intro-reveal flex flex-wrap items-center gap-x-1 gap-y-2">
+          <span className="relative block size-16 shrink-0 overflow-hidden rounded-[18px] border">
             <Image
               src="/ascii.webp"
               alt="Natanim Kemal"
               fill
               priority
-              sizes="(min-width: 768px) 128px, (min-width: 640px) 112px, 80px"
+              sizes="64px"
               className="object-cover"
             />
           </span>
+          <svg
+            aria-hidden
+            viewBox="0 0 44 28"
+            className="doodle size-8 shrink-0 -rotate-3 overflow-visible text-[#c92a2a] sm:size-10"
+          >
+            <path
+              pathLength="1"
+              d="M40,20 C30,25 16,23 9,14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              pathLength="1"
+              d="M9,14 l5,-1.5 M9,14 l1.5,5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="doodle-note font-hand -rotate-3 text-[17px] leading-none text-[#c92a2a] sm:text-[19px]">
+            hey, this&apos;s me!
+          </span>
+          <div className="ml-auto flex items-center gap-1">
+            <Link
+              href="/blog"
+              className="decoration-border hover:decoration-foreground text-muted-foreground hover:text-foreground text-[13px] underline underline-offset-4 transition-colors"
+            >
+              Blog
+            </Link>
+            <SoundToggle />
+            <ThemeToggle />
+          </div>
         </div>
 
-        <p className="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          Backend, security, and product engineer. I build the systems products run on:{' '}
-          <span className="font-medium text-foreground">APIs, data, and defenses</span>, then ship
-          the interface that makes them feel simple.
+        <div className="intro-reveal mt-6" style={{ animationDelay: '80ms' }}>
+          <h1 className="flex items-center gap-1.5 text-lg leading-tight font-medium tracking-[-0.02em]">
+            Natanim Kemal
+            <svg
+              role="img"
+              aria-label="Verified"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="size-4 shrink-0"
+            >
+              <path
+                d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+                fill="#1d9bf0"
+                stroke="#1d9bf0"
+                strokeWidth="1"
+                strokeLinejoin="round"
+              />
+              <path
+                d="m8.6 12.2 2.4 2.4 4.5-4.8"
+                stroke="#ffffff"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </h1>
+          <p className="text-muted-foreground mt-0.5 text-lg leading-tight font-normal tracking-[-0.02em]">
+            Backend &amp; security engineer
+          </p>
+        </div>
+
+        <div
+          className="intro-reveal mt-5 flex items-center gap-2"
+          style={{ animationDelay: '160ms' }}
+        >
+          <ContactButton className="decoration-border hover:decoration-foreground text-[13px] font-medium underline underline-offset-4 transition-colors">
+            Work with me
+          </ContactButton>
+          <span className="bg-border h-3.5 w-px" />
+          <div className="flex items-center gap-0.5">
+            <SocialLink href={profile.github} label="GitHub">
+              <FaGithub aria-hidden className="size-3.5" />
+            </SocialLink>
+            <SocialLink href={profile.linkedin} label="LinkedIn">
+              <FaLinkedinIn aria-hidden className="size-3.5" />
+            </SocialLink>
+            <SocialLink href={profile.x} label="X">
+              <FaXTwitter aria-hidden className="size-3.5" />
+            </SocialLink>
+            <SocialLink href={profile.telegram} label="Telegram">
+              <FaTelegram aria-hidden className="size-3.5" />
+            </SocialLink>
+          </div>
+        </div>
+
+        <div
+          className="intro-reveal text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]"
+          style={{ animationDelay: '200ms' }}
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin aria-hidden className="size-3.5" />
+            {profile.location}
+            <svg aria-hidden viewBox="0 0 18 12" className="h-3 w-[18px] shrink-0 rounded-[2px]">
+              <rect width="18" height="4" fill="#078930" />
+              <rect y="4" width="18" height="4" fill="#FCDD09" />
+              <rect y="8" width="18" height="4" fill="#DA121A" />
+              <circle cx="9" cy="6" r="3" fill="#0A63FF" />
+              <path
+                d="M9 4.2 9.53 5.85 11.27 5.85 9.87 6.87 10.4 8.52 9 7.5 7.6 8.52 8.13 6.87 6.73 5.85 8.47 5.85Z"
+                fill="#FCDD09"
+              />
+            </svg>
+          </span>
+          <LocalTime />
+        </div>
+
+        <p
+          className="intro-reveal text-muted-foreground mt-8 text-[15px] leading-[1.65] text-pretty"
+          style={{ animationDelay: '240ms' }}
+        >
+          I build the systems products run on:{' '}
+          <span className="text-foreground font-medium">
+            APIs, data, and{' '}
+            <span className="relative inline-block">
+              defenses
+              <svg
+                aria-hidden
+                viewBox="0 0 100 40"
+                preserveAspectRatio="none"
+                className="doodle text-brand pointer-events-none absolute -top-1 -left-2.5 h-[calc(100%+8px)] w-[calc(100%+20px)] overflow-visible"
+              >
+                <path
+                  pathLength="1"
+                  d="M9,20 C12,8 44,4 72,7 C92,9 97,18 90,27 C80,37 36,38 16,32 C6,29 4,20 13,13"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+            </span>
+          </span>
+          , then ship the interface that makes them feel simple.
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <ContactButton className={primaryButton}>
-            Let&apos;s talk
-            <FaTelegramPlane aria-hidden className="size-4" />
-          </ContactButton>
-          <UpworkLink iconOnly className={secondaryButton} />
+        <div
+          className="intro-reveal mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px]"
+          style={{ animationDelay: '320ms' }}
+        >
+          <a href="#projects" className={inlineLink}>
+            See the work.
+          </a>
+          <ContactButton className={inlineLink}>Let&apos;s talk.</ContactButton>
         </div>
       </section>
 
-      <section id="about" className="flex flex-col gap-5">
-        <SectionTitle index="01">About</SectionTitle>
-        <div className="space-y-4 text-pretty leading-relaxed text-muted-foreground">
+      <section id="about" className="flex flex-col gap-4">
+        <SectionLabel tone="blue">About</SectionLabel>
+        <div className="text-muted-foreground space-y-4 text-[15px] leading-[1.65] text-pretty">
           <p>
-            I&apos;m a software engineer based in{' '}
-            <span className="group relative font-medium">
-              Addis Ababa, Ethiopia
-              <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 translate-y-1 scale-95 rounded-xl bg-primary px-4 py-2 text-sm whitespace-nowrap text-primary-foreground opacity-0 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] transition-all delay-0 duration-150 group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-hover:delay-100">
-                UTC + 3
-              </span>
-            </span>
-            . BSc in software engineering from{' '}
+            I&apos;m a software engineer based in Addis Ababa, Ethiopia. BSc in software engineering
+            from{' '}
             <a
               href={education.url}
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
+              style={{ color: '#0a63ff', textDecorationColor: '#0a63ff' }}
             >
               Addis Ababa University
             </a>
@@ -159,6 +302,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
+              style={{ color: '#c92a2a', textDecorationColor: '#c92a2a' }}
             >
               RELEX Solutions
             </a>
@@ -168,100 +312,78 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className={inlineLink}
+              style={{ color: '#9a6700', textDecorationColor: '#9a6700' }}
             >
               INSA
             </a>
-            , frontend at RDX.
+            , frontend at{' '}
+            <span
+              className="font-medium underline underline-offset-4"
+              style={{ color: '#0a63ff', textDecorationColor: '#0a63ff' }}
+            >
+              RDX
+            </span>
+            .
           </p>
           <p>
             My sweet spot is where those meet:{' '}
-            <span className="font-medium text-foreground">
+            <span className="text-foreground font-medium">
               backend systems, application security, and product engineering.
             </span>{' '}
             I care about clean data models, boring reliability, and interfaces people don&apos;t
             have to think about.
           </p>
         </div>
-        <Reveal delay={0.06}>
-          <Link
-            href="/blog"
-            className="card-aurora group relative flex items-center justify-between gap-4 overflow-hidden rounded-xl border p-4 transition-colors hover:border-foreground/20"
-          >
-            <PenLine
-              aria-hidden
-              className="pointer-events-none absolute -right-4 -bottom-6 size-28 rotate-12 text-foreground/[0.04] transition-colors duration-300 group-hover:text-blue-600/10 dark:group-hover:text-blue-400/10"
-            />
-            <div className="relative">
-              <div className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
-                Blog
-              </div>
-              <div className="mt-2 flex items-center gap-2">
-                <PenLine className="write-pen size-4 shrink-0" />
-                <span className="text-base font-bold tracking-tight">Sometimes I write</span>
-                <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
-              </div>
-              <p className="mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">
-                Posts on whatever I&apos;m into at the moment: engineering, security, tools, or
-                ideas I want to get out of my head.
-              </p>
-            </div>
-          </Link>
-        </Reveal>
       </section>
 
-      <section id="work" className="flex flex-col gap-6">
-        <SectionTitle index="02">Experience</SectionTitle>
-        {experience.map((job, index) => (
-          <Reveal key={job.org} delay={index * 0.04}>
-            <div
-              className={`grid grid-cols-[2.5rem_minmax(0,1fr)_auto] gap-x-3 ${
-                index < experience.length - 1 ? 'border-b border-border/70 pb-6' : ''
-              }`}
-            >
-              <OrgLogo logo={job.logo} mark={job.mark} org={job.org} />
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 font-semibold leading-none">
+      <section id="work" className="flex flex-col gap-4">
+        <SectionLabel tone="red">Experience</SectionLabel>
+        <div className="flex flex-col">
+          {experience.map((job, index) => (
+            <Reveal key={job.org} delay={index * 0.04}>
+              <div className="grid grid-cols-[30px_minmax(0,1fr)_auto] gap-x-3 py-3">
+                <OrgLogo logo={job.logo} mark={job.mark} org={job.org} />
+                <div className="flex min-w-0 items-baseline gap-x-2 whitespace-nowrap">
                   {job.url ? (
                     <a
                       href={job.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/link inline-flex min-w-0 items-center gap-1.5"
+                      className="min-w-0 truncate text-[15px] font-medium tracking-[-0.01em]"
+                      title={job.org}
                     >
-                      <span className="truncate" title={job.org}>
-                        {job.org}
-                      </span>
-                      <ArrowUpRight className="text-muted-foreground size-3.5 shrink-0 -translate-x-1 opacity-0 transition-all duration-200 group-hover/link:translate-x-0 group-hover/link:opacity-100" />
+                      {job.short ?? job.org}
                     </a>
                   ) : (
-                    <span className="truncate" title={job.org}>
-                      {job.org}
+                    <span
+                      className="min-w-0 truncate text-[15px] font-medium tracking-[-0.01em]"
+                      title={job.org}
+                    >
+                      {job.short ?? job.org}
                     </span>
                   )}
+                  <span className="text-muted-foreground shrink-0 text-[13px]">{job.role}</span>
                 </div>
-                <div className="mt-1.5 text-sm text-muted-foreground">
-                  {job.role} · {job.location}
+                <time
+                  className="text-muted-foreground shrink-0 text-[13px] whitespace-nowrap tabular-nums"
+                  title={job.period}
+                >
+                  <span className="hidden min-[420px]:inline">{job.period}</span>
+                  <span className="min-[420px]:hidden">
+                    {job.period.replace(/\b\d{4}\b/g, (year) => `'${year.slice(2)}`)}
+                  </span>
+                </time>
+                <div className="col-span-2 col-start-2">
+                  <ExperienceSummary summary={job.summary} details={job.details} />
                 </div>
               </div>
-              <time
-                className="text-muted-foreground col-start-3 row-start-1 shrink-0 pt-0.5 text-xs tabular-nums"
-                title={job.period}
-              >
-                <span className="hidden min-[420px]:inline">{job.period}</span>
-                <span className="min-[420px]:hidden">
-                  {job.period.replace(/\b\d{4}\b/g, (year) => `'${year.slice(2)}`)}
-                </span>
-              </time>
-              <div className="col-start-2 col-end-4 min-w-0 sm:col-end-3">
-                <ExperienceSummary summary={job.summary} details={job.details} />
-              </div>
-            </div>
-          </Reveal>
-        ))}
+            </Reveal>
+          ))}
+        </div>
       </section>
 
-      <section id="education" className="flex flex-col gap-5">
-        <SectionTitle index="03">Education</SectionTitle>
+      <section id="education" className="flex flex-col gap-4">
+        <SectionLabel tone="amber">Education</SectionLabel>
         <Reveal delay={0.03}>
           <div className="flex gap-3">
             <OrgLogo logo={education.logo} mark="AAU" org={education.org} />
@@ -270,26 +392,28 @@ export default function Home() {
                 href={education.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/link inline-flex items-center gap-1.5 font-semibold leading-none"
+                className="group/link inline-flex items-center gap-1.5 text-[15px] leading-none font-medium"
               >
                 {education.org}
-                <ArrowUpRight className="text-muted-foreground size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover/link:translate-x-0 group-hover/link:opacity-100" />
+                <ArrowUpRight className="text-muted-foreground size-3 -translate-x-1 opacity-0 transition-all duration-200 group-hover/link:translate-x-0 group-hover/link:opacity-100" />
               </a>
-              <div className="mt-1.5 text-sm text-muted-foreground">{education.degree}</div>
-              <div className="mt-0.5 text-xs text-blue-700 dark:text-blue-300">{education.detail}</div>
+              <div className="text-muted-foreground mt-1.5 text-[13px]">{education.degree}</div>
+              <div className="mt-0.5 text-[13px] text-blue-700 dark:text-blue-300">
+                {education.detail}
+              </div>
             </div>
           </div>
         </Reveal>
         <Reveal delay={0.06}>
-          <div className="flex gap-2 sm:pl-[52px]">
+          <div className="flex flex-wrap gap-1.5 sm:pl-[42px]">
             {education.honors.map((honor, index) => {
               const cls =
-                'inline-flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border bg-background px-2.5 py-1 text-xs font-medium ring-1 ring-border/20';
+                'inline-flex min-w-0 items-center gap-1 rounded-md border bg-card px-2 py-0.5 text-[11px] font-medium';
               const icon =
                 index === 0 ? (
-                  <Award className="size-3.5 shrink-0" />
+                  <Award className="size-3 shrink-0" />
                 ) : (
-                  <Trophy className="size-3.5 shrink-0" />
+                  <Trophy className="size-3 shrink-0" />
                 );
               if (!honor.url) {
                 return (
@@ -302,12 +426,12 @@ export default function Home() {
                 );
               }
               return (
-                <span key={honor.label} className="group relative flex min-w-0 flex-1">
+                <span key={honor.label} className="group relative flex min-w-0">
                   <a
                     href={honor.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${cls} transition-colors hover:border-primary/40 hover:text-foreground`}
+                    className={`${cls} hover:bg-muted transition-colors`}
                   >
                     {icon}
                     <span className="truncate" title={honor.label}>
@@ -316,7 +440,7 @@ export default function Home() {
                   </a>
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute bottom-full left-1/2 z-[60] mb-2 w-[152px] -translate-x-1/2 translate-y-1 overflow-hidden rounded-xl border bg-background opacity-0 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] transition-all delay-0 duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-100"
+                    className="bg-background pointer-events-none absolute bottom-full left-1/2 z-[60] mb-2 w-[152px] -translate-x-1/2 translate-y-1 overflow-hidden rounded-xl border opacity-0 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] transition-all delay-0 duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-100"
                   >
                     <Image
                       src="/google-security-badge.webp"
@@ -335,155 +459,109 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section id="skills" className="flex flex-col gap-5">
-        <SectionTitle index="04">Skills</SectionTitle>
-        {skillGroups.map((group, index) => (
-          <Reveal key={group.label} delay={index * 0.03}>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-6">
-              <div className="w-24 shrink-0 pt-1.5 font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
-                {group.label}
+      <section id="skills" className="flex flex-col gap-4">
+        <SectionLabel tone="blue">Stack</SectionLabel>
+        <Reveal>
+          <div className="divide-border flex flex-col divide-y">
+            {skillGroups.map((group) => (
+              <div
+                key={group.label}
+                className="grid grid-cols-1 gap-2 py-2 sm:grid-cols-[64px_minmax(0,1fr)] sm:gap-3"
+              >
+                <span className="text-muted-foreground text-[13px] sm:pt-px">{group.label}</span>
+                <div className="grid grid-cols-3 gap-x-2 gap-y-0.5 sm:gap-x-3">
+                  {group.items.map((item) => {
+                    const Icon = skillIcons[item];
+                    const image = skillImages[item];
+                    return (
+                      <span key={item} className="flex min-w-0 items-center gap-1.5 text-[13px]">
+                        <span className="bg-card flex size-4 shrink-0 items-center justify-center rounded-full border">
+                          {image ? (
+                            <Image
+                              src={image}
+                              alt=""
+                              width={10}
+                              height={10}
+                              className="size-2.5 object-contain"
+                            />
+                          ) : Icon ? (
+                            <Icon
+                              aria-hidden
+                              className="size-2.5"
+                              style={{ color: skillColors[item] || 'currentColor' }}
+                            />
+                          ) : (
+                            <span className="bg-muted-foreground/50 size-1 rounded-full" />
+                          )}
+                        </span>
+                        <span className="truncate">{item}</span>
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => {
-                  const Icon = skillIcons[item];
-                  const image = skillImages[item];
-                  return (
-                    <span
-                      key={item}
-                      className="flex h-8 w-fit items-center gap-2 rounded-lg border bg-background px-3 text-xs font-medium ring-1 ring-border/20"
-                    >
-                      {image ? (
-                        <Image
-                          src={image}
-                          alt=""
-                          width={14}
-                          height={14}
-                          className="size-3.5 object-contain"
-                        />
-                      ) : Icon ? (
-                        <Icon aria-hidden className="size-3.5" style={{ color: skillColors[item] || 'currentColor' }} />
-                      ) : (
-                        <span className="bg-muted-foreground/50 size-1.5 rounded-full" />
-                      )}
-                      {item}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-          </Reveal>
-        ))}
+            ))}
+          </div>
+        </Reveal>
       </section>
 
-      <section id="projects" className="flex flex-col gap-8">
-        <div className="flex flex-col items-center justify-center gap-4">
-          <div className="flex w-full items-center">
-            <div className="h-px flex-1 bg-linear-to-r from-transparent via-border to-transparent" />
-            <div className="bg-primary z-10 rounded-xl border px-4 py-1">
-              <span className="text-background text-sm font-medium">Selected work</span>
-            </div>
-            <div className="h-px flex-1 bg-linear-to-l from-transparent via-border to-transparent" />
-          </div>
-          <div className="flex flex-col items-center justify-center gap-2">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
-              Things I&apos;ve shipped
-            </h2>
-            <p className="max-w-lg text-balance text-center text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed">
-              A handful of projects, from WAF auditing to trading bots. Each one designed, built,
-              and live in production.
-            </p>
-          </div>
-        </div>
+      <section id="projects">
         <ProjectGrid projects={projects} />
       </section>
 
-      <section id="open-source" className="flex flex-col gap-5">
-        <SectionTitle index="05">Open source</SectionTitle>
+      <section id="open-source" className="flex flex-col gap-4">
+        <SectionLabel tone="amber">Open source</SectionLabel>
         <Reveal delay={0.03}>
-          <div>
-            <div className="flex flex-col">
-              {openSource.map((repo) => (
-                <a
-                  key={repo.name}
-                  href={repo.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group hover:bg-muted/40 -mx-2 flex items-start justify-between gap-4 rounded-lg border-b border-border/60 px-2 py-4 transition-colors last:border-0 sm:-mx-3 sm:px-3"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 font-mono text-sm font-medium">
-                      {repo.name}
-                      <ArrowUpRight className="text-muted-foreground size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
-                    </div>
-                    <p className="mt-1 text-sm text-muted-foreground">{repo.description}</p>
+          <div className="flex flex-col">
+            {openSource.map((repo) => (
+              <a
+                key={repo.name}
+                href={repo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group hover:bg-muted/60 -mx-2 flex items-start justify-between gap-4 rounded-lg px-2 py-3 transition-colors"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 font-mono text-[14px] font-medium">
+                    {repo.name}
+                    <ArrowUpRight className="text-muted-foreground size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                   </div>
-                  <div className="text-muted-foreground flex shrink-0 items-center gap-2 text-xs">
-                    {repo.stars > 0 && (
-                      <span className="flex items-center gap-1 tabular-nums">
-                        <Star className="size-3" />
-                        {repo.stars}
-                      </span>
-                    )}
-                    <span className="rounded-md border px-1.5 py-0.5">{repo.language}</span>
-                  </div>
-                </a>
-              ))}
-            </div>
+                  <p className="text-muted-foreground mt-1 text-[13px] leading-relaxed">
+                    {repo.description}
+                  </p>
+                </div>
+                <div className="text-muted-foreground flex shrink-0 items-center gap-2 text-[12px]">
+                  {repo.stars > 0 && (
+                    <span className="flex items-center gap-1 tabular-nums">
+                      <Star className="size-3 fill-[#9a6700] text-[#9a6700]" />
+                      {repo.stars}
+                    </span>
+                  )}
+                  <span className="rounded-md border px-1.5 py-0.5">{repo.language}</span>
+                </div>
+              </a>
+            ))}
           </div>
         </Reveal>
       </section>
 
       <section id="contact" className="flex flex-col gap-8">
         <Reveal>
-          <div className="relative rounded-xl border p-8 sm:p-10">
-            <div className="bg-primary absolute -top-4 left-1/2 z-10 -translate-x-1/2 rounded-xl border px-4 py-1">
-              <span className="text-background text-sm font-medium">Contact</span>
-            </div>
-            <div className="relative flex flex-col items-center gap-4 text-center">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
                 Let&apos;s build something
               </h2>
-              <p className="mx-auto max-w-lg text-balance text-muted-foreground">
-                I&apos;m open to backend, security, and product engineering roles and to select
-                freelance works. If your team cares about the systems under the surface, my inbox
-                is open.
-              </p>
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-                <ContactButton className={primaryButton}>
-                  <Mail className="size-4" />
-                  {profile.email}
-                </ContactButton>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={secondaryButton}
-                >
-                  <FaLinkedinIn aria-hidden className="size-3.5" />
-                  LinkedIn
-                </a>
-                <UpworkLink className={secondaryButton} />
-              </div>
-              <div className="text-muted-foreground mt-1 flex items-center gap-4">
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  title="GitHub"
-                  className="hover:text-foreground transition-colors"
-                >
-                  <FaGithub aria-hidden className="size-4" />
-                </a>
+              <div className="flex items-center gap-2 sm:gap-3">
                 <a
                   href={profile.x}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="X"
                   title="X"
-                  className="hover:text-foreground transition-colors"
+                  className="text-black transition-opacity hover:opacity-70 dark:text-white"
                 >
-                  <FaXTwitter aria-hidden className="size-4" />
+                  <FaXTwitter aria-hidden className="size-3.5 sm:size-4" />
                 </a>
                 <a
                   href={profile.telegram}
@@ -491,18 +569,76 @@ export default function Home() {
                   rel="noopener noreferrer"
                   aria-label="Telegram"
                   title="Telegram"
-                  className="hover:text-foreground transition-colors"
+                  className="text-[#2AABEE] transition-opacity hover:opacity-70"
                 >
-                  <FaTelegram aria-hidden className="size-4" />
+                  <FaTelegram aria-hidden className="size-3.5 sm:size-4" />
+                </a>
+                <a
+                  href={profile.upwork}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Upwork"
+                  title="Upwork"
+                  className="text-[#14a800] transition-opacity hover:opacity-70"
+                >
+                  <SiUpwork aria-hidden className="size-3.5 sm:size-4" />
+                </a>
+                <a
+                  href={`mailto:${profile.email}`}
+                  aria-label="Email"
+                  title="Email"
+                  className="text-[#EA4335] transition-opacity hover:opacity-70"
+                >
+                  <Mail aria-hidden className="size-3.5 sm:size-4" />
+                </a>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  className="text-[#181717] transition-opacity hover:opacity-70 dark:text-white"
+                >
+                  <FaGithub aria-hidden className="size-3.5 sm:size-4" />
                 </a>
               </div>
+            </div>
+            <p className="text-muted-foreground text-[15px] leading-[1.65] text-balance">
+              I&apos;m open to backend, security, and product engineering roles and to select
+              freelance works. If your team cares about the systems under the surface, my inbox is
+              open.
+            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <ContactButton className={primaryButton}>
+                <Mail className="size-3.5" />
+                {profile.email}
+              </ContactButton>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={secondaryButton}
+              >
+                <FaLinkedinIn aria-hidden className="size-3" />
+                LinkedIn
+              </a>
+              <UpworkLink className={secondaryButton} />
             </div>
           </div>
         </Reveal>
 
-        <footer className="flex flex-col items-center justify-between gap-2 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Natanim Kemal</p>
-          <p className="font-mono tracking-widest uppercase">Addis Ababa · 9.03°N, 38.74°E</p>
+        <footer className="text-muted-foreground flex items-center justify-between gap-4 border-t pt-4 text-[12px]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>© {new Date().getFullYear()} Natanim Kemal</span>
+            <LocalTime />
+          </div>
+          <a
+            href="#home"
+            className="hover:bg-muted hover:text-foreground flex h-9 items-center gap-1.5 rounded-full border px-3.5 transition-colors"
+          >
+            Back to top
+            <ArrowUp aria-hidden className="size-3" />
+          </a>
         </footer>
       </section>
     </main>
