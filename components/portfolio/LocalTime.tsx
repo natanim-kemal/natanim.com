@@ -27,12 +27,12 @@ export default function LocalTime() {
     <>
       {hour !== null &&
         (isDay ? (
-          <Sun aria-hidden className="hidden size-4 shrink-0 sm:block" />
+          <Sun aria-hidden className="hidden size-3.5 shrink-0 sm:block" />
         ) : (
-          <Moon aria-hidden className="hidden size-4 shrink-0 sm:block" />
+          <Moon aria-hidden className="hidden size-3.5 shrink-0 sm:block" />
         ))}
       <span className="whitespace-nowrap tabular-nums">
-        {time ?? '--:--'} <span className="text-[11px] tracking-wide">EAT</span>
+        {time ?? '--:--'} <span className="text-[10px] tracking-wide">EAT</span>
       </span>
     </>
   );
