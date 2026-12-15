@@ -16,7 +16,8 @@ export const links = {
 
 export type Experience = {
   org: string;
-  mark: string; 
+  short?: string;
+  mark: string;
   logo?: string;
   role: string;
   location: string;
@@ -29,6 +30,7 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     org: 'Addis Ababa University',
+    short: 'AAU',
     mark: 'AAU',
     logo: '/company/aau.jpg',
     role: 'Backend Developer',
@@ -60,6 +62,7 @@ export const experience: Experience[] = [
   },
   {
     org: 'RELEX Solutions',
+    short: 'Relex',
     mark: 'RELEX',
     logo: '/company/relex.png',
     role: 'Backend System Engineer',
@@ -269,8 +272,7 @@ export const openSource = [
   },
   {
     name: 'hook',
-    description:
-      'Machine-learning browser extension that flags phishing sites from URL features.',
+    description: 'Machine-learning browser extension that flags phishing sites from URL features.',
     href: 'https://github.com/natanim-kemal/hook',
     language: 'Python',
     stars: 3,
