@@ -437,16 +437,16 @@ export default function Home() {
 
       <section id="contact" className="flex flex-col gap-8">
         <Reveal>
-          <div className="flex flex-col gap-3">
+          <div className="grid grid-cols-1 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4">
             <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
               Let&apos;s build something
             </h2>
-            <p className="text-muted-foreground text-[15px] leading-[1.65] text-balance">
+            <p className="text-muted-foreground text-[15px] leading-[1.65] text-balance sm:col-span-2">
               I&apos;m open to backend, security, and product engineering roles and to select
               freelance works. If your team cares about the systems under the surface, my inbox is
               open.
             </p>
-            <div className="mt-1 flex flex-wrap items-center gap-2">
+            <div className="mt-1 flex flex-wrap items-center gap-2 sm:col-span-2">
               <ContactButton className={primaryButton}>
                 <Mail className="size-3.5" />
                 {profile.email}
@@ -462,7 +462,7 @@ export default function Home() {
               </a>
               <UpworkLink className={secondaryButton} />
             </div>
-            <div className="text-muted-foreground mt-1 flex items-center justify-end gap-3">
+            <div className="text-muted-foreground flex items-center gap-3 sm:col-start-2 sm:row-start-1">
               <a
                 href={profile.github}
                 target="_blank"
