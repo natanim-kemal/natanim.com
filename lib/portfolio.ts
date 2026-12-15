@@ -140,7 +140,7 @@ export const skillGroups = [
   },
   {
     label: 'Security',
-    items: ['Wireshark', 'Metasploit', 'ModSecurity', 'OWASP CRS', 'Coraza WAF', 'Wazuh', 'SIEM'],
+    items: ['Wireshark', 'Metasploit', 'ModSecurity', 'OWASP CRS', 'Coraza WAF', 'Wazuh'],
   },
   {
     label: 'Product',
