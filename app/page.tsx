@@ -252,7 +252,7 @@ export default function Home() {
         <div className="flex flex-col">
           {experience.map((job, index) => (
             <Reveal key={job.org} delay={index * 0.04}>
-              <div className="grid grid-cols-[30px_minmax(0,1fr)_auto] py-3">
+              <div className="grid grid-cols-[30px_minmax(0,1fr)_auto] gap-x-3 py-3">
                 <OrgLogo logo={job.logo} mark={job.mark} org={job.org} />
                 <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
                   {job.url ? (
