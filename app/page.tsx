@@ -99,45 +99,24 @@ export default function Home() {
     <main className="flex flex-col gap-16">
       <section id="home">
         <div className="intro-reveal flex items-start justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-3.5">
-            <span className="relative block size-16 shrink-0 overflow-hidden rounded-[18px] border">
-              <Image
-                src="/ascii.webp"
-                alt="Natanim Kemal"
-                fill
-                priority
-                sizes="64px"
-                className="object-cover"
-              />
-            </span>
-            <div className="min-w-0">
-              <h1 className="truncate text-lg leading-tight font-medium tracking-[-0.02em]">
-                Natanim Kemal
-              </h1>
-              <p className="text-muted-foreground mt-1 text-lg leading-tight font-medium tracking-[-0.02em]">
-                Backend &amp; security engineer
-              </p>
-            </div>
-          </div>
+          <span className="relative block size-16 shrink-0 overflow-hidden rounded-[18px] border">
+            <Image
+              src="/ascii.webp"
+              alt="Natanim Kemal"
+              fill
+              priority
+              sizes="64px"
+              className="object-cover"
+            />
+          </span>
           <ThemeToggle />
         </div>
 
-        <div
-          className="intro-reveal text-muted-foreground mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]"
-          style={{ animationDelay: '80ms' }}
-        >
-          <span className="text-foreground inline-flex items-center gap-2">
-            <span className="relative flex size-2">
-              <span className="avail-ring bg-signal absolute inset-0 rounded-full" />
-              <span className="bg-signal relative size-2 rounded-full" />
-            </span>
-            Available for work
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin aria-hidden className="size-3.5" />
-            {profile.location}
-          </span>
-          <LocalTime />
+        <div className="intro-reveal mt-6" style={{ animationDelay: '80ms' }}>
+          <h1 className="text-lg leading-tight font-medium tracking-[-0.02em]">Natanim Kemal</h1>
+          <p className="text-muted-foreground mt-0.5 text-lg leading-tight font-medium tracking-[-0.02em]">
+            Backend &amp; security engineer
+          </p>
         </div>
 
         <div
@@ -162,6 +141,24 @@ export default function Home() {
               <FaTelegram aria-hidden className="size-3.5" />
             </SocialLink>
           </div>
+        </div>
+
+        <div
+          className="intro-reveal text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]"
+          style={{ animationDelay: '200ms' }}
+        >
+          <span className="text-foreground inline-flex items-center gap-2">
+            <span className="relative flex size-2">
+              <span className="avail-ring bg-signal absolute inset-0 rounded-full" />
+              <span className="bg-signal relative size-2 rounded-full" />
+            </span>
+            Available for work
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin aria-hidden className="size-3.5" />
+            {profile.location}
+          </span>
+          <LocalTime />
         </div>
 
         <p
@@ -380,42 +377,44 @@ export default function Home() {
         <SectionLabel>Stack</SectionLabel>
         <Reveal>
           <div className="flex flex-col">
-            {skillGroups.map((group) =>
-              group.items.map((item) => {
-                const Icon = skillIcons[item];
-                const image = skillImages[item];
-                return (
-                  <div
-                    key={`${group.label}-${item}`}
-                    className="hover:bg-muted flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-[15px] transition-colors"
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      {image ? (
-                        <Image
-                          src={image}
-                          alt=""
-                          width={14}
-                          height={14}
-                          className="size-3.5 shrink-0 object-contain"
-                        />
-                      ) : Icon ? (
-                        <Icon
-                          aria-hidden
-                          className="size-3.5 shrink-0"
-                          style={{ color: skillColors[item] || 'currentColor' }}
-                        />
-                      ) : (
-                        <span className="bg-muted-foreground/50 size-1.5 shrink-0 rounded-full" />
-                      )}
-                      <span className="truncate">{item}</span>
-                    </span>
-                    <span className="text-muted-foreground shrink-0 text-[13px]">
-                      {group.label}
-                    </span>
-                  </div>
-                );
-              })
-            )}
+            {skillGroups.map((group) => (
+              <div
+                key={group.label}
+                className="hover:bg-muted flex gap-4 rounded-md px-2 py-2.5 transition-colors"
+              >
+                <span className="text-muted-foreground w-16 shrink-0 pt-px text-[13px]">
+                  {group.label}
+                </span>
+                <div className="flex min-w-0 flex-wrap gap-x-3 gap-y-1.5">
+                  {group.items.map((item) => {
+                    const Icon = skillIcons[item];
+                    const image = skillImages[item];
+                    return (
+                      <span key={item} className="inline-flex items-center gap-1.5 text-[13px]">
+                        {image ? (
+                          <Image
+                            src={image}
+                            alt=""
+                            width={12}
+                            height={12}
+                            className="size-3 shrink-0 object-contain"
+                          />
+                        ) : Icon ? (
+                          <Icon
+                            aria-hidden
+                            className="size-3 shrink-0"
+                            style={{ color: skillColors[item] || 'currentColor' }}
+                          />
+                        ) : (
+                          <span className="bg-muted-foreground/50 size-1 shrink-0 rounded-full" />
+                        )}
+                        {item}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         </Reveal>
       </section>
@@ -547,7 +546,7 @@ export default function Home() {
           </div>
           <a
             href="#home"
-            className="hover:bg-muted hover:text-foreground flex h-8 items-center gap-1.5 rounded-full border px-3 transition-colors"
+            className="hover:bg-muted hover:text-foreground flex h-9 items-center gap-1.5 rounded-full border px-3.5 transition-colors"
           >
             Back to top
             <ArrowUpRight aria-hidden className="size-3" />
