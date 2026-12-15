@@ -263,12 +263,11 @@ export default function Home() {
                         href={job.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/link inline-flex min-w-0 items-center gap-1.5"
+                        className="inline-flex min-w-0 items-center gap-1.5"
                       >
                         <span className="truncate" title={job.org}>
                           {job.org}
                         </span>
-                        <ArrowUpRight className="text-muted-foreground size-3 shrink-0 -translate-x-1 opacity-0 transition-all duration-200 group-hover/link:translate-x-0 group-hover/link:opacity-100" />
                       </a>
                     ) : (
                       <span className="truncate" title={job.org}>
