@@ -44,23 +44,23 @@ export default function BottomNav() {
         className="bg-card/90 pointer-events-auto flex h-11 items-center gap-0.5 rounded-full border p-1.5 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl"
       >
         <NavLink href="/#home" label="Home">
-          <Home className={icon} />
+          <Home className={`${icon} text-[#0a63ff]`} />
         </NavLink>
         <NavLink href="/#work" label="Experience">
-          <BriefcaseBusiness className={icon} />
+          <BriefcaseBusiness className={`${icon} text-[#9a6700]`} />
         </NavLink>
         <NavLink href="/#projects" label="Projects">
-          <FolderGit2 className={icon} />
+          <FolderGit2 className={`${icon} text-[#c92a2a]`} />
         </NavLink>
         <NavLink href="/blog" label="Blog">
-          <Notebook className={icon} />
+          <Notebook className={`${icon} text-[#30a46c]`} />
         </NavLink>
         <span className="bg-border mx-1 h-5 w-px shrink-0" />
         <NavLink href={profile.github} label="GitHub">
-          <FaGithub className={icon} />
+          <FaGithub className={`${icon} text-[#181717] dark:text-white`} />
         </NavLink>
         <NavLink href={profile.linkedin} label="LinkedIn">
-          <FaLinkedinIn className={icon} />
+          <FaLinkedinIn className={`${icon} text-[#0A66C2]`} />
         </NavLink>
         <button
           type="button"
@@ -68,7 +68,7 @@ export default function BottomNav() {
           aria-label="Telegram"
           className={button}
         >
-          <FaTelegramPlane className={icon} />
+          <FaTelegramPlane className={`${icon} text-[#2AABEE]`} />
           <Tip label="Telegram" />
         </button>
       </nav>
