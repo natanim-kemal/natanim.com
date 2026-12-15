@@ -14,17 +14,22 @@ function tick() {
     if (!Ctx) return;
     ctx ??= new Ctx();
     if (ctx.state === 'suspended') void ctx.resume();
-    const t = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(1150, t);
-    osc.frequency.exponentialRampToValueAtTime(480, t + 0.06);
-    gain.gain.setValueAtTime(0.04, t);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(t);
-    osc.stop(t + 0.1);
+    const now = ctx.currentTime;
+    const note = (freq: number, start: number, fadeAt: number, stopAt: number) => {
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.exponentialRampToValueAtTime(0.112, start + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, fadeAt);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(stopAt);
+    };
+    note(990, now, now + 0.07, now + 0.1);
+    note(660, now + 0.07, now + 0.16, now + 0.19);
   } catch {
     // no audio available, stay silent
   }
