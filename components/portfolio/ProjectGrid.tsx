@@ -22,7 +22,10 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-muted-foreground text-[13px]">Selected work</h2>
+        <h2 className="text-muted-foreground flex items-center gap-2 text-[13px]">
+          <span aria-hidden className="size-1.5 rounded-full bg-[#e5484d]" />
+          Selected work
+        </h2>
         <div className="flex gap-1.5">
           <button
             type="button"
