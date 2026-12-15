@@ -2,19 +2,19 @@ import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/lib/portfolio';
 import { skillColors, skillIcons, skillImages } from '@/lib/tech-icons';
-import Tip from '@/components/portfolio/Tip';
 
 export default function ProjectCard({ project }: { project: Project }) {
   const href = project.href ?? project.source;
 
   return (
     <article className="group bg-secondary/60 w-[min(85vw,520px)] shrink-0 snap-center rounded-xl p-2.5">
-      <div className="bg-muted relative aspect-[4/3] w-full overflow-hidden rounded-lg border">
+      <div className="bg-muted relative aspect-video w-full overflow-hidden rounded-lg border">
         <Image
           src={project.image}
           alt={`${project.name} preview`}
           fill
-          sizes="(min-width: 640px) 520px, 85vw"
+          quality={85}
+          sizes="(min-width: 640px) 500px, 85vw"
           className={`object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]${project.darkImage ? 'dark:hidden' : ''}`}
         />
         {project.darkImage && (
@@ -22,7 +22,8 @@ export default function ProjectCard({ project }: { project: Project }) {
             src={project.darkImage}
             alt={`${project.name} preview`}
             fill
-            sizes="(min-width: 640px) 520px, 85vw"
+            quality={85}
+            sizes="(min-width: 640px) 500px, 85vw"
             className="hidden object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] dark:block"
           />
         )}
@@ -31,7 +32,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="mt-3 flex items-start justify-between gap-3 px-0.5">
         <div className="min-w-0">
           <h3 className="text-[15px] leading-tight font-medium">{project.name}</h3>
-          <p className="text-muted-foreground mt-1 line-clamp-2 text-[13px] leading-relaxed">
+          <p className="text-foreground/70 mt-1 line-clamp-2 text-[13px] leading-relaxed">
             {project.description}
           </p>
         </div>
@@ -75,7 +76,12 @@ export default function ProjectCard({ project }: { project: Project }) {
                 <span className="size-1 rounded-full bg-current" />
               )}
               <span className="sr-only">{tag}</span>
-              <Tip label={tag} />
+              <span
+                aria-hidden
+                className="bg-primary text-primary-foreground pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 translate-y-1 scale-95 rounded-lg px-2.5 py-1.5 text-xs whitespace-nowrap opacity-0 shadow-lg transition-all duration-150 group-hover/chip:translate-y-0 group-hover/chip:scale-100 group-hover/chip:opacity-100 group-hover/chip:delay-100"
+              >
+                {tag}
+              </span>
             </span>
           );
         })}
