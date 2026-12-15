@@ -8,7 +8,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   const href = project.href ?? project.source;
 
   return (
-    <article className="group bg-secondary/60 w-[85vw] max-w-[520px] shrink-0 snap-start rounded-xl p-2.5">
+    <article className="group bg-secondary/60 w-[min(85vw,520px)] shrink-0 snap-center rounded-xl p-2.5">
       <div className="bg-muted relative aspect-[4/3] w-full overflow-hidden rounded-lg border">
         <Image
           src={project.image}
