@@ -462,7 +462,7 @@ export default function Home() {
       <section id="skills" className="flex flex-col gap-4">
         <SectionLabel tone="blue">Stack</SectionLabel>
         <Reveal>
-          <table className="border-border border-collapse border-r border-b text-left sm:w-full">
+          <table className="border-border border-collapse border-r border-b text-left sm:w-full sm:table-fixed">
             <tbody>
               {skillGroups.map((group) => {
                 const rows = Math.ceil(group.items.length / 3);
@@ -474,7 +474,7 @@ export default function Home() {
                         <th
                           rowSpan={rows}
                           scope="rowgroup"
-                          className="text-muted-foreground border-border w-px border-r px-1 py-1.5 align-top text-[11px] font-normal whitespace-nowrap sm:px-2.5 sm:text-[12px]"
+                          className="text-muted-foreground border-border w-px border-r px-1 py-1.5 align-top text-[11px] font-normal whitespace-nowrap sm:w-1/4 sm:px-2.5 sm:text-[12px]"
                         >
                           {group.label}
                         </th>
