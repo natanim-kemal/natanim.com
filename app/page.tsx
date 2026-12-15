@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Award, Mail, MapPin, Star, Trophy } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Award, Mail, MapPin, Star, Trophy } from 'lucide-react';
 import { SiUpwork } from 'react-icons/si';
 import { FaGithub, FaLinkedinIn, FaTelegram, FaXTwitter } from 'react-icons/fa6';
 import LocalTime from '@/components/portfolio/LocalTime';
@@ -611,7 +611,7 @@ export default function Home() {
             className="hover:bg-muted hover:text-foreground flex h-9 items-center gap-1.5 rounded-full border px-3.5 transition-colors"
           >
             Back to top
-            <ArrowUpRight aria-hidden className="size-3" />
+            <ArrowUp aria-hidden className="size-3" />
           </a>
         </footer>
       </section>
