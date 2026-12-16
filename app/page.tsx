@@ -46,28 +46,18 @@ function SocialLink({
   );
 }
 
-function UpworkLink({ className, iconOnly = false }: { className: string; iconOnly?: boolean }) {
+function UpworkLink({ className }: { className: string }) {
   return (
     <a
       href={profile.upwork}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Hire me on Upwork"
-      className={iconOnly ? `${className} group relative` : className}
+      className={className}
     >
-      {iconOnly ? (
-        <>
-          <SiUpwork aria-hidden className="size-3.5" style={{ color: '#14a800' }} />
-          <ArrowUpRight className="text-muted-foreground size-3" />
-          <Tip label="Hire me on Upwork" />
-        </>
-      ) : (
-        <>
-          Hire me on
-          <SiUpwork aria-hidden className="size-3" style={{ color: '#14a800' }} />
-          <ArrowUpRight className="size-3.5" />
-        </>
-      )}
+      <span className="@max-[10rem]:hidden">Hire me on</span>
+      <SiUpwork aria-hidden className="size-3.5" style={{ color: '#14a800' }} />
+      <ArrowUpRight className="size-3.5 @max-[6.5rem]:hidden" />
     </a>
   );
 }
@@ -631,21 +621,25 @@ export default function Home() {
               freelance works. If your team cares about the systems under the surface, my inbox is
               open.
             </p>
-            <div className="mt-1 flex flex-wrap items-center gap-2">
-              <ContactButton className={primaryButton}>
-                <Mail className="size-3.5" />
-                {profile.email}
-              </ContactButton>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={secondaryButton}
-              >
-                <FaLinkedinIn aria-hidden className="size-3" />
-                LinkedIn
-              </a>
-              <UpworkLink className={secondaryButton} />
+            <div className="@container mt-1 flex flex-col items-center gap-2 @min-[26rem]:flex-row">
+              <div className="flex w-full gap-2 @min-[26rem]:contents">
+                <ContactButton
+                  className={`${primaryButton} min-w-0 flex-1 justify-center @min-[26rem]:flex-auto`}
+                >
+                  <Mail className="size-3.5 shrink-0" />
+                  <span className="truncate">{profile.email}</span>
+                </ContactButton>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${secondaryButton} min-w-0 flex-1 justify-center @min-[26rem]:flex-auto`}
+                >
+                  <FaLinkedinIn aria-hidden className="size-3 shrink-0" />
+                  LinkedIn
+                </a>
+              </div>
+              <UpworkLink className={`${secondaryButton} shrink-0`} />
             </div>
           </div>
         </Reveal>
