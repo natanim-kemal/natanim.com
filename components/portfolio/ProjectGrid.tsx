@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import ProjectCard from '@/components/portfolio/ProjectCard';
+import { SectionIcon } from '@/components/portfolio/SectionIcon';
 import type { Project } from '@/lib/portfolio';
 
 const navButton =
@@ -40,11 +41,14 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <div className="flex items-baseline gap-2">
-          <h2 className="text-[13px] text-[#c92a2a] dark:text-[#f26d6d]">Selected work</h2>
-          <span className="text-muted-foreground text-[12px] tabular-nums">
-            {active + 1}/{projects.length}
-          </span>
+        <div className="flex flex-col items-start gap-1 text-[#c92a2a] dark:text-[#f26d6d]">
+          <SectionIcon name="selected-work" className="size-6" />
+          <div className="flex items-baseline gap-2">
+            <h2 className="text-[13px]">Selected work</h2>
+            <span className="text-muted-foreground text-[12px] tabular-nums">
+              {active + 1}/{projects.length}
+            </span>
+          </div>
         </div>
         <div className="flex gap-1.5">
           <button
