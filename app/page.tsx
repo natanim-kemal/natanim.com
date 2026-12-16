@@ -462,14 +462,14 @@ export default function Home() {
       <section id="skills" className="flex flex-col gap-4">
         <SectionLabel tone="blue">Stack</SectionLabel>
         <Reveal>
-          <table className="border-border w-full table-fixed border-collapse border-r border-b text-left">
+          <table className="border-border w-full table-fixed border-collapse border-t border-r border-b text-left">
             <tbody>
               {skillGroups.map((group) => {
                 const rows = Math.ceil(group.items.length / 3);
                 return Array.from({ length: rows }, (_, r) => {
                   const slice = group.items.slice(r * 3, r * 3 + 3);
                   return (
-                    <tr key={`${group.label}-${r}`} className="border-border border-t">
+                    <tr key={`${group.label}-${r}`} className={`border-border${r === 0 ? ' border-t' : ''}`}>
                       {r === 0 && (
                         <th
                           rowSpan={rows}
@@ -485,7 +485,7 @@ export default function Home() {
                         return (
                           <td
                             key={item}
-                            className="border-border border-l px-0.5 py-1.5 text-[12px] whitespace-nowrap sm:px-2.5 sm:text-[13px]"
+                            className="px-0.5 py-1.5 text-[12px] whitespace-nowrap sm:px-2.5 sm:text-[13px]"
                           >
                             <span className="flex min-w-0 items-center justify-center gap-0.5 sm:gap-1.5">
                               {image ? (
@@ -511,7 +511,7 @@ export default function Home() {
                         );
                       })}
                       {Array.from({ length: 3 - slice.length }, (_, i) => (
-                        <td key={`empty-${i}`} className="border-border border-l" />
+                        <td key={`empty-${i}`} />
                       ))}
                     </tr>
                   );
