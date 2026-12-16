@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import Reveal from '@/components/portfolio/Reveal';
+import { BlogDecor } from '@/components/portfolio/BlogDecor';
 import { getPosts } from '@/lib/blog';
 
 export const metadata: Metadata = {
@@ -30,7 +31,14 @@ export default function BlogPage() {
     <main id="blog" className="flex flex-col gap-4">
       <Reveal>
         <div className="flex items-baseline justify-between gap-3">
-          <h1 className="text-lg font-medium tracking-[-0.02em]">Blog</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-lg font-medium tracking-[-0.02em]">Blog</h1>
+            <div aria-hidden className="text-muted-foreground flex items-end gap-1">
+              <BlogDecor name="pencil" className="size-6" />
+              <BlogDecor name="notebook" className="size-6" />
+              <BlogDecor name="mug" className="size-6" />
+            </div>
+          </div>
           <span className="text-muted-foreground text-[13px]">
             {posts.length} {posts.length === 1 ? 'post' : 'posts'}
           </span>
