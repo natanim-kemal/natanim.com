@@ -173,6 +173,90 @@
   }
 }
 
+.iso {
+  --iso-surface: var(--background);
+  --iso-ink: var(--foreground);
+  --iso-accent: var(--brand);
+  --iso-top: var(--iso-surface);
+  --iso-left: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 5%);
+  --iso-right: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 11%);
+  --iso-edge: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 38%);
+  --iso-etch: color-mix(in oklab, var(--iso-surface), var(--iso-ink) 18%);
+  --iso-drop: -12px;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.iso .top {
+  fill: var(--iso-top);
+  stroke: var(--iso-edge);
+}
+
+.iso .left {
+  fill: var(--iso-left);
+}
+
+.iso .right {
+  fill: var(--iso-right);
+}
+
+.iso .edges {
+  fill: none;
+  stroke: var(--iso-edge);
+}
+
+.iso .etch {
+  fill: none;
+  stroke: var(--iso-etch);
+}
+
+.iso .accent {
+  fill: var(--iso-accent);
+}
+
+.iso-block {
+  animation: iso-land 5s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+
+.iso-glow {
+  animation: iso-glow 5s ease infinite both;
+}
+
+@keyframes iso-land {
+  0% {
+    transform: translateY(var(--iso-drop));
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  22% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  92% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--iso-drop));
+    opacity: 0;
+  }
+}
+
+@keyframes iso-glow {
+  0% {
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-reveal {
     animation: none;
@@ -188,5 +272,10 @@
     opacity: 1;
     transform: none;
     filter: none;
+  }
+
+  .iso-block,
+  .iso-glow {
+    animation: none;
   }
 }
