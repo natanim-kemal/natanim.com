@@ -562,13 +562,11 @@ export default function Home() {
       <section id="contact" className="flex flex-col gap-8">
         <Reveal>
           <div className="@container flex flex-col gap-3">
+            <BuildIcon className="h-auto w-[38px] -mb-1" />
             <div className="flex items-center justify-between gap-2">
-              <div className="flex flex-col items-start gap-1">
-                <BuildIcon className="h-auto w-[38px]" />
-                <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
-                  Let&apos;s build something
-                </h2>
-              </div>
+              <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
+                Let&apos;s build something
+              </h2>
               <div className="flex items-center gap-2 sm:gap-3">
                 <a
                   href={profile.x}
