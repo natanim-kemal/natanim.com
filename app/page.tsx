@@ -616,7 +616,7 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <p className="text-muted-foreground text-[15px] leading-[1.65] text-balance">
+            <p className="text-muted-foreground w-full text-[15px] leading-[1.65]">
               I&apos;m open to backend, security, and product engineering roles and to select
               freelance works. If your team cares about the systems under the surface, my inbox is
               open.
@@ -624,7 +624,7 @@ export default function Home() {
             <div className="mt-1 flex flex-col items-center gap-2 @min-[26rem]:flex-row">
               <div className="flex w-full gap-2 @min-[26rem]:contents">
                 <ContactButton
-                  className={`${primaryButton} min-w-0 flex-1 justify-center @min-[26rem]:flex-auto`}
+                  className={`${primaryButton} min-w-0 flex-1 justify-center @min-[26rem]:flex-initial`}
                 >
                   <Mail className="size-3.5 shrink-0" />
                   <span className="truncate">{profile.email}</span>
@@ -633,13 +633,15 @@ export default function Home() {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${secondaryButton} min-w-0 flex-1 justify-center @min-[26rem]:flex-auto`}
+                  className={`${secondaryButton} min-w-0 flex-1 justify-center @min-[26rem]:flex-initial`}
                 >
                   <FaLinkedinIn aria-hidden className="size-3 shrink-0" />
                   LinkedIn
                 </a>
               </div>
-              <UpworkLink className={`${secondaryButton} shrink-0`} />
+              <UpworkLink
+                className={`${secondaryButton} @min-[26rem]:@container @min-[26rem]:min-w-0 @min-[26rem]:flex-1 @min-[26rem]:justify-center`}
+              />
             </div>
           </div>
         </Reveal>
