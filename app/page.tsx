@@ -560,7 +560,7 @@ export default function Home() {
 
       <section id="contact" className="flex flex-col gap-8">
         <Reveal>
-          <div className="flex flex-col gap-3">
+          <div className="@container flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
                 Let&apos;s build something
@@ -621,7 +621,7 @@ export default function Home() {
               freelance works. If your team cares about the systems under the surface, my inbox is
               open.
             </p>
-            <div className="@container mt-1 flex flex-col items-center gap-2 @min-[26rem]:flex-row">
+            <div className="mt-1 flex flex-col items-center gap-2 @min-[26rem]:flex-row">
               <div className="flex w-full gap-2 @min-[26rem]:contents">
                 <ContactButton
                   className={`${primaryButton} min-w-0 flex-1 justify-center @min-[26rem]:flex-auto`}
