@@ -5,6 +5,7 @@ import { ArrowUp, ArrowUpRight, Award, Mail, MapPin, Star, Trophy } from 'lucide
 import { SiUpwork } from 'react-icons/si';
 import { FaGithub, FaLinkedinIn, FaTelegram, FaXTwitter } from 'react-icons/fa6';
 import LocalTime from '@/components/portfolio/LocalTime';
+import BuildIcon from '@/components/portfolio/BuildIcon';
 import ContactButton from '@/components/portfolio/ContactButton';
 import ExperienceSummary from '@/components/portfolio/ExperienceSummary';
 import ProjectGrid from '@/components/portfolio/ProjectGrid';
@@ -562,9 +563,12 @@ export default function Home() {
         <Reveal>
           <div className="@container flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
-                Let&apos;s build something
-              </h2>
+              <div className="flex flex-col items-start gap-1">
+                <BuildIcon className="h-auto w-[38px]" />
+                <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em]">
+                  Let&apos;s build something
+                </h2>
+              </div>
               <div className="flex items-center gap-2 sm:gap-3">
                 <a
                   href={profile.x}
