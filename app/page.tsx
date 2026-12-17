@@ -55,9 +55,9 @@ function UpworkLink({ className }: { className: string }) {
       aria-label="Hire me on Upwork"
       className={className}
     >
-      <span className="@max-[10rem]:hidden">Hire me on</span>
+      <span className="@max-[8rem]:hidden">Hire me on</span>
       <SiUpwork aria-hidden className="size-3.5" style={{ color: '#14a800' }} />
-      <ArrowUpRight className="size-3.5 @max-[6.5rem]:hidden" />
+      <ArrowUpRight className="size-3.5 @max-[4rem]:hidden" />
     </a>
   );
 }
