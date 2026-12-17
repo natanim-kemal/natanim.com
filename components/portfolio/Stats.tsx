@@ -24,7 +24,7 @@ export default function Stats() {
     setStats((prev) => (prev ? { ...prev, likes: prev.likes + 1 } : prev));
     fetch('/api/stats', { method: 'POST' })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data) => data && setStats(data))
+      .then((data) => data && setStats((prev) => (prev ? { ...prev, likes: data.likes } : data)))
       .catch(() => {});
   };
 
