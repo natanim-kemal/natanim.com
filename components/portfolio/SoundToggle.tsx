@@ -41,7 +41,9 @@ export default function SoundToggle() {
   useEffect(() => {
     setOn(localStorage.getItem('sound') !== 'off');
     const onClick = (e: MouseEvent) => {
-      if (localStorage.getItem('sound') === 'off' || e.defaultPrevented) return;
+      // Next's Link calls preventDefault for client navigation, so defaultPrevented
+      // cannot be a reason to stay silent here.
+      if (localStorage.getItem('sound') === 'off') return;
       const el =
         e.target instanceof Element
           ? e.target.closest(
