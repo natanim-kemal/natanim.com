@@ -5,33 +5,54 @@ import { list, put } from '@vercel/blob';
 
 export const dynamic = 'force-dynamic';
 
-const key = 'visitor-stats.json';
-const file = path.join(process.cwd(), '.data', 'stats.json');
+type Stats = { visits: number; likes: number };
+
+const legacyKey = 'visitor-stats.json';
+const keys: Record<keyof Stats, string> = { visits: 'visits.json', likes: 'likes.json' };
+const dataDir = path.join(process.cwd(), '.data');
 const useBlob = Boolean(
   process.env.BLOB_READ_WRITE_TOKEN || (process.env.VERCEL && process.env.BLOB_STORE_ID)
 );
 
-type Stats = { visits: number; likes: number };
+const num = (value: unknown) => Number(value) || 0;
 
-async function read(): Promise<Stats> {
+async function readLegacy(): Promise<Stats | null> {
   try {
     if (useBlob) {
-      const { blobs } = await list({ prefix: key, limit: 1 });
-      if (!blobs.length) return { visits: 0, likes: 0 };
+      const { blobs } = await list({ prefix: legacyKey, limit: 1 });
+      if (!blobs.length) return null;
       const res = await fetch(blobs[0].url, { cache: 'no-store' });
       const data = await res.json();
-      return { visits: Number(data.visits) || 0, likes: Number(data.likes) || 0 };
+      return { visits: num(data.visits), likes: num(data.likes) };
     }
-    const data = JSON.parse(await fs.readFile(file, 'utf8'));
-    return { visits: Number(data.visits) || 0, likes: Number(data.likes) || 0 };
+    const data = JSON.parse(await fs.readFile(path.join(dataDir, 'stats.json'), 'utf8'));
+    return { visits: num(data.visits), likes: num(data.likes) };
   } catch {
-    return { visits: 0, likes: 0 };
+    return null;
   }
 }
 
-async function write(stats: Stats) {
+async function read(counter: keyof Stats): Promise<number> {
+  try {
+    if (useBlob) {
+      const { blobs } = await list({ prefix: keys[counter], limit: 1 });
+      if (blobs.length) {
+        const res = await fetch(blobs[0].url, { cache: 'no-store' });
+        return num((await res.json()).value);
+      }
+    } else {
+      const data = JSON.parse(await fs.readFile(path.join(dataDir, `${counter}.json`), 'utf8'));
+      return num(data.value);
+    }
+  } catch {
+    return (await readLegacy())?.[counter] ?? 0;
+  }
+  return (await readLegacy())?.[counter] ?? 0;
+}
+
+async function write(counter: keyof Stats, value: number) {
   if (useBlob) {
-    await put(key, JSON.stringify(stats), {
+    await put(keys[counter], JSON.stringify({ value }), {
       access: 'public',
       addRandomSuffix: false,
       allowOverwrite: true,
@@ -40,20 +61,18 @@ async function write(stats: Stats) {
     });
     return;
   }
-  await fs.mkdir(path.dirname(file), { recursive: true });
-  await fs.writeFile(file, JSON.stringify(stats));
+  await fs.mkdir(dataDir, { recursive: true });
+  await fs.writeFile(path.join(dataDir, `${counter}.json`), JSON.stringify({ value }));
 }
 
 export async function GET() {
-  const stats = await read();
-  stats.visits += 1;
-  await write(stats);
-  return NextResponse.json(stats);
+  const visits = (await read('visits')) + 1;
+  await write('visits', visits);
+  return NextResponse.json({ visits, likes: await read('likes') });
 }
 
 export async function POST() {
-  const stats = await read();
-  stats.likes += 1;
-  await write(stats);
-  return NextResponse.json(stats);
+  const likes = (await read('likes')) + 1;
+  await write('likes', likes);
+  return NextResponse.json({ visits: await read('visits'), likes });
 }
