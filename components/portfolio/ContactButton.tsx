@@ -13,6 +13,7 @@ export default function ContactButton({
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event('natanim:contact'))}
+      data-ruido="open"
       className={className}
     >
       {children}
