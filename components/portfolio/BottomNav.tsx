@@ -20,6 +20,7 @@ function NavLink({ href, label, children }: { href: string; label: string; child
         href={href}
         aria-label={label}
         className={button}
+        data-ruido="tap"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -29,7 +30,7 @@ function NavLink({ href, label, children }: { href: string; label: string; child
     );
   }
   return (
-    <Link href={href} aria-label={label} className={button}>
+    <Link href={href} aria-label={label} className={button} data-ruido="tap">
       {children}
       <Tip label={label} />
     </Link>
@@ -65,6 +66,7 @@ export default function BottomNav() {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event('natanim:contact'))}
+          data-ruido="open"
           aria-label="Telegram"
           className={button}
         >
