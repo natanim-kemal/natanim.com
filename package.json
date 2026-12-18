@@ -10,6 +10,7 @@
     "fmt": "bunx prettier -w ."
   },
   "dependencies": {
+    "@anaarsonist/ruido": "^0.1.0",
     "@tailwindcss/postcss": "^4.2.2",
     "@tailwindcss/typography": "^0.5.20",
     "@vercel/blob": "^2.9.0",
