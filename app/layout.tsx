@@ -4,6 +4,7 @@ import { Caveat, Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import BottomNav from '@/components/portfolio/BottomNav';
 import ContactModal from '@/components/portfolio/ContactModal';
+import InterfaceSound from '@/components/portfolio/InterfaceSound';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <div className="mx-auto w-full max-w-[520px] px-5 pt-16 pb-28">{children}</div>
         <BottomNav />
         <ContactModal />
+        <InterfaceSound />
       </body>
     </html>
   );
