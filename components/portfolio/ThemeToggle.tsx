@@ -30,6 +30,7 @@ export default function ThemeToggle() {
         role="radio"
         aria-checked={dark === false}
         aria-label="Light theme"
+        data-ruido="toggle"
         onClick={() => setTheme('light')}
         className="text-foreground dark:text-muted-foreground relative z-10 grid size-6 place-items-center rounded-full transition-colors duration-[250ms]"
       >
@@ -53,6 +54,7 @@ export default function ThemeToggle() {
         role="radio"
         aria-checked={dark === true}
         aria-label="Dark theme"
+        data-ruido="toggle"
         onClick={() => setTheme('dark')}
         className="text-muted-foreground dark:text-foreground relative z-10 grid size-6 place-items-center rounded-full transition-colors duration-[250ms]"
       >

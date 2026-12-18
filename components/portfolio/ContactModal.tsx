@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { play, start, stopAll } from '@anaarsonist/ruido';
 import { AlertCircle, CheckCircle2, Loader2, Send, X } from 'lucide-react';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
@@ -33,7 +34,10 @@ export default function ContactModal() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        play('close');
+      }
     };
     window.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
@@ -48,6 +52,7 @@ export default function ContactModal() {
     e.preventDefault();
     setStatus('sending');
     setError('');
+    start('loading');
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -56,10 +61,14 @@ export default function ContactModal() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+      stopAll();
+      play('success');
       setStatus('success');
       setForm({ name: '', email: '', message: '' });
       setTimeout(() => setOpen(false), 2200);
     } catch (err) {
+      stopAll();
+      play('error');
       setStatus('error');
       setError(err instanceof Error ? err.message : 'Failed to send message.');
     }
@@ -77,6 +86,7 @@ export default function ContactModal() {
       <button
         type="button"
         aria-label="Close contact form"
+        data-ruido="close"
         onClick={() => setOpen(false)}
         className="animate-in fade-in bg-foreground/30 absolute inset-0 backdrop-blur-sm duration-200"
       />
@@ -92,6 +102,7 @@ export default function ContactModal() {
           <button
             type="button"
             aria-label="Close"
+            data-ruido="close"
             onClick={() => setOpen(false)}
             className="text-muted-foreground hover:text-foreground hover:bg-muted -mr-1 rounded-md p-1 transition-colors"
           >
@@ -116,6 +127,7 @@ export default function ContactModal() {
               </label>
               <input
                 id="contact-name"
+                data-ruido
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -133,6 +145,7 @@ export default function ContactModal() {
               <input
                 id="contact-email"
                 type="email"
+                data-ruido
                 required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -149,6 +162,7 @@ export default function ContactModal() {
               </label>
               <textarea
                 id="contact-message"
+                data-ruido
                 required
                 rows={4}
                 value={form.message}

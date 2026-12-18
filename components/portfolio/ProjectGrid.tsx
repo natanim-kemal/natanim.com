@@ -54,6 +54,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
           <button
             type="button"
             aria-label="Previous work"
+            data-ruido="select"
             onClick={() => scrollBy(-1)}
             className={navButton}
           >
@@ -62,6 +63,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
           <button
             type="button"
             aria-label="Next work"
+            data-ruido="select"
             onClick={() => scrollBy(1)}
             className={navButton}
           >

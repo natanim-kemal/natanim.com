@@ -36,6 +36,7 @@ export default function Stats() {
       <button
         type="button"
         onClick={like}
+        data-ruido="toggle"
         aria-label={liked ? `Liked, ${stats.likes} likes` : `Like this site, ${stats.likes} likes`}
         aria-pressed={liked}
         className="group hover:text-foreground inline-flex items-center gap-1 tabular-nums transition-colors"
