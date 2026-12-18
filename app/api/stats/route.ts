@@ -1,6 +1,6 @@
 import { promises as fs } from 'fs';
 import path from 'path';
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 import { list, put } from '@vercel/blob';
 
 export const dynamic = 'force-dynamic';
@@ -65,14 +65,41 @@ async function write(counter: keyof Stats, value: number) {
   await fs.writeFile(path.join(dataDir, `${counter}.json`), JSON.stringify({ value }));
 }
 
-export async function GET() {
+const DAY = 60 * 60 * 24;
+
+const recent = (stamp: string | undefined) =>
+  Number(stamp) > 0 && Date.now() - Number(stamp) < DAY * 1000;
+
+export async function GET(request: NextRequest) {
+  const likes = await read('likes');
+  if (recent(request.cookies.get('visit')?.value)) {
+    return NextResponse.json({ visits: await read('visits'), likes });
+  }
   const visits = (await read('visits')) + 1;
   await write('visits', visits);
-  return NextResponse.json({ visits, likes: await read('likes') });
+  const res = NextResponse.json({ visits, likes });
+  res.cookies.set('visit', String(Date.now()), {
+    maxAge: DAY,
+    path: '/',
+    sameSite: 'lax',
+    httpOnly: true,
+  });
+  return res;
 }
 
-export async function POST() {
+export async function POST(request: NextRequest) {
+  const visits = await read('visits');
+  if (request.cookies.get('liked')?.value === '1') {
+    return NextResponse.json({ visits, likes: await read('likes') });
+  }
   const likes = (await read('likes')) + 1;
   await write('likes', likes);
-  return NextResponse.json({ visits: await read('visits'), likes });
+  const res = NextResponse.json({ visits, likes });
+  res.cookies.set('liked', '1', {
+    maxAge: DAY * 365,
+    path: '/',
+    sameSite: 'lax',
+    httpOnly: true,
+  });
+  return res;
 }
