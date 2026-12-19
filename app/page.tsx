@@ -346,20 +346,23 @@ export default function Home() {
                       href={job.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-w-0 truncate text-[15px] font-medium tracking-[-0.01em]"
+                      className="min-w-0 shrink-0 truncate text-[15px] font-medium tracking-[-0.01em]"
                       title={job.org}
                     >
                       {job.short ?? job.org}
                     </a>
                   ) : (
                     <span
-                      className="min-w-0 truncate text-[15px] font-medium tracking-[-0.01em]"
+                      className="min-w-0 shrink-0 truncate text-[15px] font-medium tracking-[-0.01em]"
                       title={job.org}
                     >
                       {job.short ?? job.org}
                     </span>
                   )}
-                  <span className="text-muted-foreground shrink-0 text-[13px]">{job.role}</span>
+                  <span className="text-muted-foreground min-w-0 truncate text-[13px]">
+                    <span className="hidden min-[480px]:inline">{job.role}</span>
+                    <span className="min-[480px]:hidden">{job.shortRole ?? job.role}</span>
+                  </span>
                 </div>
                 <time
                   className="text-muted-foreground shrink-0 text-[13px] whitespace-nowrap tabular-nums"
