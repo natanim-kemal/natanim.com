@@ -5,6 +5,7 @@ import './globals.css';
 import BottomNav from '@/components/portfolio/BottomNav';
 import ContactModal from '@/components/portfolio/ContactModal';
 import InterfaceSound from '@/components/portfolio/InterfaceSound';
+import ScrollToTop from '@/components/portfolio/ScrollToTop';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <BottomNav />
         <ContactModal />
         <InterfaceSound />
+        <ScrollToTop />
       </body>
     </html>
   );
