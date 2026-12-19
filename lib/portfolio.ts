@@ -20,6 +20,7 @@ export type Experience = {
   mark: string;
   logo?: string;
   role: string;
+  shortRole?: string;
   location: string;
   period: string;
   details?: string[];
@@ -66,6 +67,7 @@ export const experience: Experience[] = [
     mark: 'RELEX',
     logo: '/company/relex.png',
     role: 'Backend System Engineer',
+    shortRole: 'Backend Engineer',
     location: 'Helsinki · Remote',
     period: 'Feb 2024 — Mar 2025',
     details: [
