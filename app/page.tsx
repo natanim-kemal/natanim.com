@@ -628,12 +628,13 @@ export default function Home() {
             </p>
             <div className="mt-1 flex flex-col items-center gap-2 @min-[26rem]:flex-row">
               <div className="flex w-full gap-2 @min-[26rem]:contents">
-                <ContactButton
+                <a
+                  href={`mailto:${profile.email}`}
                   className={`${primaryButton} min-w-0 flex-1 justify-center @min-[26rem]:flex-initial`}
                 >
                   <Mail className="size-3.5 shrink-0" />
                   <span className="truncate">{profile.email}</span>
-                </ContactButton>
+                </a>
                 <a
                   href={profile.linkedin}
                   target="_blank"
