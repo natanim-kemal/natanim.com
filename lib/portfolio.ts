@@ -14,6 +14,9 @@ export const links = {
   mailto: `mailto:${profile.email}`,
 } as const;
 
+export type DetailLink = { label: string; href: string };
+export type Detail = string | readonly (string | DetailLink)[];
+
 export type Experience = {
   org: string;
   short?: string;
@@ -23,7 +26,7 @@ export type Experience = {
   shortRole?: string;
   location: string;
   period: string;
-  details?: string[];
+  details?: readonly Detail[];
   summary: string;
   url?: string;
 };
@@ -33,14 +36,35 @@ export const experience: Experience[] = [
     org: 'Freelance & Personal Projects',
     short: 'Freelance',
     mark: 'FP',
+    logo: '/ascii.webp',
     role: 'Independent Engineer',
     shortRole: 'Independent',
     location: 'Addis Ababa · Remote',
     period: 'Aug 2026 - Present',
     details: [
-      'Built client products end to end, including an editorial site for a photography studio and a shared business ledger with Telegram sales entry in English and Amharic.',
-      'Shipped personal products across web and mobile: an ML pipeline that augments Coraza WAF with a live detection dashboard, a read-later vault, and cross-platform PDF sync.',
-      'Built a Chrome extension that flags phishing sites with a Random Forest trained on 100,000+ URLs, and maintained open-source Coraza WAF testing tools.',
+      [
+        'Built client products end to end, including ',
+        { label: 'akllyl', href: 'https://akllyl.vercel.app' },
+        ', an editorial photography studio site, and ',
+        { label: 'cofiz', href: 'https://cofiz-web.vercel.app' },
+        ', a shared business ledger with Telegram sales entry in English and Amharic.',
+      ],
+      [
+        'Shipped personal products across web and mobile: ',
+        { label: 'modintel', href: 'https://modintel.natanim.com' },
+        ', an ML pipeline augmenting Coraza WAF with a live detection dashboard, ',
+        { label: 'rem', href: 'https://rem.natanim.com' },
+        ', a read-later vault, and ',
+        { label: 'synce', href: 'https://synce.natanim.com' },
+        ', cross-platform PDF sync.',
+      ],
+      [
+        'Built ',
+        { label: 'polyester-bot', href: 'https://www.npmjs.com/package/polyester-bot' },
+        ', a testnet market-making bot with 500+ weekly downloads and Telegram trade alerts, and maintained open-source Coraza WAF testing tools including ',
+        { label: 'coraza-audit-suite', href: 'https://github.com/natanim-kemal/coraza-audit-suite' },
+        '.',
+      ],
     ],
     summary:
       'Independent product work across backend systems, security tooling, and full-stack web and mobile apps, from client sites to self-directed products.',
