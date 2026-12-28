@@ -37,8 +37,7 @@ export const experience: Experience[] = [
     short: 'Freelance',
     mark: 'FP',
     logo: '/ascii.webp',
-    role: 'Independent Engineer',
-    shortRole: 'Independent',
+    role: 'Contracts',
     location: 'Addis Ababa · Remote',
     period: 'Aug 2026 - Present',
     details: [
@@ -61,9 +60,7 @@ export const experience: Experience[] = [
       [
         'Built ',
         { label: 'polyester-bot', href: 'https://www.npmjs.com/package/polyester-bot' },
-        ', a testnet market-making bot with 500+ weekly downloads and Telegram trade alerts, and maintained open-source Coraza WAF testing tools including ',
-        { label: 'coraza-audit-suite', href: 'https://github.com/natanim-kemal/coraza-audit-suite' },
-        '.',
+        ', a testnet market-making bot with 500+ weekly downloads and Telegram trade alerts.',
       ],
     ],
     summary:
