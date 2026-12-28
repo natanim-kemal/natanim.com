@@ -1,6 +1,7 @@
 'use client';
 
-import { useId, useSyncExternalStore } from 'react';
+import { Fragment, useId, useSyncExternalStore } from 'react';
+import type { Detail } from '@/lib/portfolio';
 
 let activeId: string | null = null;
 const listeners = new Set<() => void>();
@@ -17,7 +18,7 @@ export default function ExperienceSummary({
   details,
 }: {
   summary: string;
-  details?: readonly string[];
+  details?: readonly Detail[];
 }) {
   const id = useId();
   const open =
@@ -53,12 +54,30 @@ export default function ExperienceSummary({
               open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'
             }`}
           >
-            {details.map((item) => (
-              <li key={item} className="text-foreground/75 flex gap-2 text-[13px] leading-[1.65]">
+            {details.map((item, index) => (
+              <li key={index} className="text-foreground/75 flex gap-2 text-[13px] leading-[1.65]">
                 <span aria-hidden className="text-muted-foreground">
                   -
                 </span>
-                <span>{item}</span>
+                <span>
+                  {typeof item === 'string'
+                    ? item
+                    : item.map((part, partIndex) =>
+                        typeof part === 'string' ? (
+                          <Fragment key={partIndex}>{part}</Fragment>
+                        ) : (
+                          <a
+                            key={partIndex}
+                            href={part.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-border underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground"
+                          >
+                            {part.label}
+                          </a>
+                        ),
+                      )}
+                </span>
               </li>
             ))}
           </ul>
