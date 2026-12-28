@@ -30,6 +30,23 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    org: 'Freelance & Personal Projects',
+    short: 'Freelance',
+    mark: 'FP',
+    role: 'Independent Engineer',
+    shortRole: 'Independent',
+    location: 'Addis Ababa · Remote',
+    period: 'Aug 2026 - Present',
+    details: [
+      'Built client products end to end, including an editorial site for a photography studio and a shared business ledger with Telegram sales entry in English and Amharic.',
+      'Shipped personal products across web and mobile: an ML pipeline that augments Coraza WAF with a live detection dashboard, a read-later vault, and cross-platform PDF sync.',
+      'Built a Chrome extension that flags phishing sites with a Random Forest trained on 100,000+ URLs, and maintained open-source Coraza WAF testing tools.',
+    ],
+    summary:
+      'Independent product work across backend systems, security tooling, and full-stack web and mobile apps, from client sites to self-directed products.',
+    url: 'https://github.com/natanim-kemal',
+  },
+  {
     org: 'Addis Ababa University',
     short: 'AAU',
     mark: 'AAU',
@@ -38,11 +55,13 @@ export const experience: Experience[] = [
     location: 'Addis Ababa · Hybrid',
     period: 'May 2025 — Jul 2026',
     details: [
-      'Developed the PPMoS platform with a focus on server-side programming.',
-      'Optimized database queries and API endpoints for performance.',
+      'Designed role-based workflows for students, supervisors, committees and administrators, cutting progress report approval time from 3 weeks to 4 days.',
+      'Created dashboards that flag at-risk candidates based on missed milestones, helping coordinators intervene a semester earlier.',
+      'Integrated university single sign-on and student records, eliminating about 20 hours of manual data entry a week.',
+      'Added audit trails and version history for submissions and supervisor feedback, making every approval traceable.',
     ],
     summary:
-      'Built and maintained the server side of the PPMoS platform, data models, APIs, and the workflows university staff depended on.',
+      'Built and maintained the server side of the PPMoS (PhD Progress Monitoring System) platform, data models, APIs, and the workflows university staff depended on.',
     url: 'https://www.aau.edu.et/',
   },
   {
@@ -53,9 +72,10 @@ export const experience: Experience[] = [
     location: 'Addis Ababa · On-site',
     period: 'Mar 2025 — Jul 2025',
     details: [
-      'Focused on information security, Wazuh configuration, and SIEM management.',
-      'Implemented monitoring solutions to detect and respond to security threats.',
-      'Collaborated with security teams to analyze system vulnerabilities.',
+      'Deployed and maintained a multi-node Wazuh cluster monitoring 1,500+ endpoints and ingesting about 40M events a day.',
+      'Wrote 120+ custom decoders and detection rules mapped to MITRE ATT&CK, cutting false-positive alerts.',
+      'Built Python active-response scripts to block malicious IPs and isolate hosts, reducing mean response time from 35 minutes to 4.',
+      'Tuned OpenSearch indexing and retention policies, reducing storage costs by 30% and halving dashboard query times.',
     ],
     summary:
       'Worked in security operations with Wazuh and SIEM, log pipelines, alert triage, and hardening across monitored systems.',
@@ -71,9 +91,9 @@ export const experience: Experience[] = [
     location: 'Helsinki · Remote',
     period: 'Feb 2024 — Mar 2025',
     details: [
-      'Built and maintained backend services and APIs that production teams relied on every day.',
-      'Owned deployment and systems administration across production environments.',
-      'Kept server-side systems reliable: monitoring, troubleshooting, and steady hardening.',
+      'Built a self-service portal for provisioning test environments, cutting setup time from 2 days to 25 minutes for 200+ engineers.',
+      'Parallelized CI test suites and added build caching, shrinking median pipeline time from 48 to 17 minutes.',
+      'Automated customer database upgrades with pre-flight checks and rollback, saving about 60 engineering hours per release.',
     ],
     summary:
       'Backend and systems administration, server-side services, deployment, and the day-to-day reliability of production systems.',
@@ -87,8 +107,10 @@ export const experience: Experience[] = [
     location: 'Addis Ababa · On-site',
     period: 'Jun 2022 — Nov 2023',
     details: [
-      'Translated Figma designs into high-quality code.',
-      'Implemented responsive UI/UX designs ensuring cross-browser compatibility.',
+      'Redesigned the onboarding flow from wireframes to production, raising completion by almost 30%.',
+      'Improved Largest Contentful Paint from 4.1s to 1.8s through code splitting, image optimization and server rendering.',
+      'Added visual regression tests in CI covering 300+ component states, catching UI bugs before release.',
+      'Ran usability tests with 30+ users and shipped changes that cut support tickets about navigation by 25%.',
     ],
     summary:
       'Implemented responsive interfaces from Figma systems and handled UI handoff for client projects.',

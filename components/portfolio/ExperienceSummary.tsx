@@ -1,6 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useSyncExternalStore } from 'react';
+
+let activeId: string | null = null;
+const listeners = new Set<() => void>();
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
 
 export default function ExperienceSummary({
   summary,
@@ -9,7 +19,9 @@ export default function ExperienceSummary({
   summary: string;
   details?: readonly string[];
 }) {
-  const [open, setOpen] = useState(false);
+  const id = useId();
+  const open =
+    useSyncExternalStore(subscribe, () => activeId, () => null) === id;
 
   if (!details?.length) {
     return <p className="text-foreground/75 mt-1 text-[13px] leading-[1.65]">{summary}</p>;
@@ -19,7 +31,10 @@ export default function ExperienceSummary({
     <div className="mt-1">
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          activeId = open ? null : id;
+          listeners.forEach((listener) => listener());
+        }}
         aria-expanded={open}
         className="group focus-visible:ring-ring flex w-full cursor-pointer items-start text-left focus-visible:ring-2 focus-visible:outline-none"
       >
