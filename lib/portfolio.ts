@@ -129,7 +129,6 @@ export const experience: Experience[] = [
     details: [
       'Redesigned the onboarding flow from wireframes to production, raising completion by almost 30%.',
       'Improved Largest Contentful Paint from 4.1s to 1.8s through code splitting, image optimization and server rendering.',
-      'Added visual regression tests in CI covering 300+ component states, catching UI bugs before release.',
       'Ran usability tests with 30+ users and shipped changes that cut support tickets about navigation by 25%.',
     ],
     summary:
