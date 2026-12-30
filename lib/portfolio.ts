@@ -82,7 +82,7 @@ export const experience: Experience[] = [
       'Added audit trails and version history for submissions and supervisor feedback, making every approval traceable.',
     ],
     summary:
-      'Built and maintained the server side of the PPMoS (PhD Progress Monitoring System) platform, data models, APIs, and the workflows university staff depended on.',
+      'Built the server side of PPMoS (PhD Progress Monitoring System) platform, data models, APIs, and workflows.',
     url: 'https://www.aau.edu.et/',
   },
   {
@@ -93,10 +93,9 @@ export const experience: Experience[] = [
     location: 'Addis Ababa · On-site',
     period: 'Mar 2025 — Jul 2025',
     details: [
-      'Deployed and maintained a multi-node Wazuh cluster monitoring 1,500+ endpoints and ingesting about 40M events a day.',
+      'Deployed and maintained a multi-node Wazuh cluster monitoring 150+ endpoints.',
       'Wrote 120+ custom decoders and detection rules mapped to MITRE ATT&CK, cutting false-positive alerts.',
       'Built Python active-response scripts to block malicious IPs and isolate hosts, reducing mean response time from 35 minutes to 4.',
-      'Tuned OpenSearch indexing and retention policies, reducing storage costs by 30% and halving dashboard query times.',
     ],
     summary:
       'Worked in security operations with Wazuh and SIEM, log pipelines, alert triage, and hardening across monitored systems.',
