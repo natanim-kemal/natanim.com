@@ -10,6 +10,7 @@ import ContactButton from '@/components/portfolio/ContactButton';
 import ExperienceSummary from '@/components/portfolio/ExperienceSummary';
 import ProjectGrid from '@/components/portfolio/ProjectGrid';
 import Reveal from '@/components/portfolio/Reveal';
+import RoleTicker from '@/components/portfolio/RoleTicker';
 import Stats from '@/components/portfolio/Stats';
 import { SectionIcon, type SectionName } from '@/components/portfolio/SectionIcon';
 import SoundToggle from '@/components/portfolio/SoundToggle';
@@ -186,9 +187,7 @@ export default function Home() {
               />
             </svg>
           </h1>
-          <p className="text-muted-foreground mt-0.5 text-lg leading-tight font-normal tracking-[-0.02em]">
-            Backend &amp; security engineer
-          </p>
+          <RoleTicker />
         </div>
 
         <div
