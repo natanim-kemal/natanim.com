@@ -4,9 +4,9 @@ import { useEffect, useRef } from 'react';
 import { scramble } from '@/lib/text-motion.mjs';
 
 const roles = [
-  'Backend & security engineer',
+  'Backend & Security Engineer',
   'Full-Stack Developer',
-  'Ai driven jack of all trades😛',
+  'AI Driven Jack of All Trades😛',
 ];
 
 export default function RoleTicker() {
@@ -41,7 +41,7 @@ export default function RoleTicker() {
         {roles[0]}
       </span>
       <span className="sr-only">
-        Backend &amp; security engineer, Full-Stack Developer, AI driven jack of all trades
+        Backend &amp; Security Engineer, Full-Stack Developer, AI Driven Jack of All Trades
       </span>
     </p>
   );
