@@ -13,6 +13,7 @@
     "@anaarsonist/ruido": "^0.1.0",
     "@tailwindcss/postcss": "^4.2.2",
     "@tailwindcss/typography": "^0.5.20",
+    "@upstash/redis": "^1.41.1",
     "@vercel/blob": "^2.9.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.487.0",
