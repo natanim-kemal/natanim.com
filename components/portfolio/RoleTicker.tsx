@@ -6,7 +6,7 @@ import { scramble } from '@/lib/text-motion.mjs';
 const roles = [
   'Backend & Security Engineer',
   'Full-Stack Developer',
-  'AI-Driven Jack of All Trades😛',
+  'AI-Driven Jack of All Trades',
 ];
 
 export default function RoleTicker() {
