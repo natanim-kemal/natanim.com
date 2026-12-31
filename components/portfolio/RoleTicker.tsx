@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { swap } from '@/lib/text-motion.mjs';
+import { scramble } from '@/lib/text-motion.mjs';
 
 const roles = [
   'Backend & security engineer',
@@ -14,7 +14,25 @@ export default function RoleTicker() {
 
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    return (swap(ref.current!, roles, { hold: 3650 }) as { stop(): void }).stop;
+    const el = ref.current!;
+    const hold = 3650;
+    let stopped = false;
+    let i = 0;
+    let t: ReturnType<typeof setTimeout>;
+
+    const step = async () => {
+      if (stopped) return;
+      if (!document.hidden) {
+        i = (i + 1) % roles.length;
+        const [driver] = scramble(el, roles[i]);
+        await driver.finished;
+        if (stopped) return;
+      }
+      t = setTimeout(step, hold);
+    };
+
+    t = setTimeout(step, hold);
+    return () => { stopped = true; clearTimeout(t); };
   }, []);
 
   return (
